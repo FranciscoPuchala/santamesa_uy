@@ -34,11 +34,9 @@ body {
   line-height: var(--lh-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
 
-/* Grano de papel sutil sobre todo el sitio */
 
 img,
 picture,

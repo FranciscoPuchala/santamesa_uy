@@ -8,30 +8,47 @@ window.SM = window.SM || {};
 SM.header = (function () {
   "use strict";
 
-  const { $, $$, rafThrottle, reducedMotion } = SM.dom;
+  const { $, $$, reducedMotion } = SM.dom;
 
   let header, progreso, toTop, menuBtn, menu;
   let ultimoY = 0;
+  let ultimoP = "";
   let menuAbierto = false;
+
+  // Si el navegador sabe atar animaciones al scroll, la barra de progreso y
+  // el anillo de "volver arriba" los mueve el CSS sin JavaScript.
+  const progresoNativo = window.CSS && CSS.supports("animation-timeline: scroll()");
 
   function ocultar(valor) {
     if (header.classList.contains("is-hidden") === valor) return;
     header.classList.toggle("is-hidden", valor);
-    document.documentElement.style.setProperty("--sticky-top", valor ? "0px" : "var(--header-h)");
+    // Una clase (y no una variable en <html>) para no recalcular toda la página
+    document.documentElement.classList.toggle("header-oculto", valor);
   }
 
-  function actualizar() {
-    const y = window.scrollY;
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const p = max > 0 ? Math.min(1, y / max) : 0;
+  /* Lectura (medidas) y escritura (estilos) separadas: ver SM.dom.alScroll */
+  function medir() {
+    return {
+      y: window.scrollY,
+      vh: window.innerHeight,
+      max: document.documentElement.scrollHeight - window.innerHeight,
+    };
+  }
 
-    progreso.style.setProperty("--progress", p.toFixed(4));
-    toTop.style.setProperty("--progress", p.toFixed(4));
-    toTop.classList.toggle("is-visible", y > window.innerHeight * 1.2);
+  function actualizar({ y, vh, max }) {
+    if (!progresoNativo) {
+      const p = (max > 0 ? Math.min(1, y / max) : 0).toFixed(3);
+      if (p !== ultimoP) {
+        progreso.style.setProperty("--progress", p);
+        toTop.style.setProperty("--progress", p);
+        ultimoP = p;
+      }
+    }
+    toTop.classList.toggle("is-visible", y > vh * 1.2);
     header.classList.toggle("is-scrolled", y > 24);
 
     if (!menuAbierto) {
-      if (y > ultimoY + 6 && y > window.innerHeight * 0.6) ocultar(true);
+      if (y > ultimoY + 6 && y > vh * 0.6) ocultar(true);
       else if (y < ultimoY - 6 || y < 80) ocultar(false);
     }
     ultimoY = y;
@@ -98,8 +115,7 @@ SM.header = (function () {
     menuBtn = $(".menu-toggle");
     menu = $("#mobile-menu");
 
-    window.addEventListener("scroll", rafThrottle(actualizar), { passive: true });
-    actualizar();
+    SM.dom.alScroll(actualizar, medir);
 
     toTop.addEventListener("click", () =>
       window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "auto" : "smooth" })

@@ -115,6 +115,30 @@ SM.dom = (function () {
     });
   }
 
+  /* Coordinador del scroll: un solo requestAnimationFrame por cuadro para
+     todos los módulos. Primero se hacen todas las lecturas (medidas) y
+     después todas las escrituras (estilos), así el navegador no tiene que
+     recalcular el diseño varias veces en el mismo cuadro.
+     alScroll(escribir, leer?) → leer() mide, escribir(medidas) aplica. */
+  const tareasScroll = [];
+  let scrollPedido = false;
+  function correrScroll() {
+    scrollPedido = false;
+    const medidas = tareasScroll.map((t) => (t.leer ? t.leer() : undefined));
+    tareasScroll.forEach((t, i) => t.escribir(medidas[i]));
+  }
+  function pedirScroll() {
+    if (scrollPedido) return;
+    scrollPedido = true;
+    requestAnimationFrame(correrScroll);
+  }
+  window.addEventListener("scroll", pedirScroll, { passive: true });
+  window.addEventListener("resize", pedirScroll);
+  function alScroll(escribir, leer) {
+    tareasScroll.push({ escribir, leer });
+    pedirScroll();
+  }
+
   function scrollA(selector) {
     const destino = typeof selector === "string" ? $(selector) : selector;
     if (!destino) return;
@@ -128,6 +152,7 @@ SM.dom = (function () {
     finePointer,
     debounce,
     rafThrottle,
+    alScroll,
     clamp,
     escapeHtml,
     normalizar,

@@ -1,0 +1,179 @@
+/* =========================================================
+   BOCETO "SIMPLE" · Base: variables, reset y tipografía
+   Inspirado en tiendas limpias tipo Caiamila: fondo blanco,
+   mucho aire, fotos protagonistas y navegación directa.
+   ========================================================= */
+
+:root {
+  /* Colores (paleta Santa Mesa en versión sobria) */
+  --blanco: #ffffff;
+  --crema: #f7f2ee;
+  --lino: #efe7df;
+  --linea: #e7ded6;
+  --tinta: #2a2321;
+  --tinta-suave: #4d4340;
+  --gris: #6e625d;
+  --acento: #995c30;
+  --verde: #2f4a3e;
+  --verde-oscuro: #22362d;
+
+  /* Tipografías */
+  --f-titulo: "Cormorant Garamond", Georgia, serif;
+  --f-marca: "Marcellus", Georgia, serif;
+  --f-texto: "Jost", system-ui, sans-serif;
+
+  /* Medidas */
+  --ancho: 1200px;
+  --margen: clamp(1rem, 0.6rem + 2vw, 2rem);
+  --radio: 4px;
+  --sombra: 0 12px 30px -20px rgba(42, 35, 33, 0.45);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 90px;
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--blanco);
+  color: var(--tinta);
+  font-family: var(--f-texto);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--f-titulo);
+  font-weight: 500;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 3px;
+}
+
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.saltar {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--tinta);
+  color: var(--blanco);
+}
+
+.saltar:focus {
+  top: 12px;
+}
+
+.contenedor {
+  width: min(100% - var(--margen) * 2, var(--ancho));
+  margin-inline: auto;
+}
+
+/* Las fotos aparecen suave cuando terminan de cargar */
+main img {
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+main img.is-cargada {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

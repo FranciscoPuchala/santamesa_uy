@@ -6,7 +6,7 @@
 /* ---------- Revelado al entrar en pantalla ---------- */
 .js [data-reveal] {
   opacity: 0;
-  transform: translate3d(0, 20px, 0);
+  transform: translate(0, 20px);
   transition:
     opacity 560ms var(--ease-out),
     transform 640ms var(--ease-out);
@@ -22,11 +22,11 @@
 }
 
 .js [data-reveal="left"] {
-  transform: translate3d(-40px, 0, 0);
+  transform: translate(-28px, 0);
 }
 
 .js [data-reveal="right"] {
-  transform: translate3d(40px, 0, 0);
+  transform: translate(28px, 0);
 }
 
 /* La máscara se aplica al contenido (no al elemento observado):
@@ -62,7 +62,7 @@
 
 .split-w > span {
   display: inline-block;
-  transform: translate3d(0, 110%, 0);
+  transform: translate(0, 110%);
   transition: transform 1000ms var(--ease-out);
   transition-delay: calc(var(--wi, 0) * 45ms);
 }
@@ -111,7 +111,7 @@
 @keyframes rise-in {
   from {
     opacity: 0;
-    transform: translate3d(0, 18px, 0);
+    transform: translate(0, 18px);
   }
 }
 
@@ -132,13 +132,41 @@
 @keyframes card-in {
   from {
     opacity: 0;
-    transform: translate3d(0, 16px, 0);
+    transform: translate(0, 16px);
   }
 }
 
 @keyframes marquee {
   to {
-    transform: translate3d(-50%, 0, 0);
+    transform: translate(-50%, 0);
+  }
+}
+
+/* Fuera de pantalla las animaciones sin fin se apagan (ver motion.js) */
+.hero.is-pausado .hero__seal-text,
+.hero.is-pausado .hero__scroll span::after,
+.marquee.is-pausado .marquee__track {
+  animation: none;
+}
+
+/* Progreso de lectura atado al scroll (ver layout.css y feedback.css) */
+@keyframes progreso-scroll {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes anillo-scroll {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
   }
 }
 
@@ -161,40 +189,40 @@
 @keyframes modal-in {
   from {
     opacity: 0;
-    transform: translate3d(0, 24px, 0) scale(0.96);
+    transform: translate(0, 24px) scale(0.96);
   }
 }
 
 @keyframes modal-out {
   to {
     opacity: 0;
-    transform: translate3d(0, 12px, 0) scale(0.98);
+    transform: translate(0, 12px) scale(0.98);
   }
 }
 
 @keyframes sheet-in {
   from {
-    transform: translate3d(0, 100%, 0);
+    transform: translate(0, 100%);
   }
 }
 
 @keyframes sheet-out {
   to {
-    transform: translate3d(0, 100%, 0);
+    transform: translate(0, 100%);
   }
 }
 
 @keyframes toast-in {
   from {
     opacity: 0;
-    transform: translate3d(0, 24px, 0) scale(0.96);
+    transform: translate(0, 24px) scale(0.96);
   }
 }
 
 @keyframes toast-out {
   to {
     opacity: 0;
-    transform: translate3d(0, 12px, 0) scale(0.98);
+    transform: translate(0, 12px) scale(0.98);
   }
 }
 

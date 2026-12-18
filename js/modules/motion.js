@@ -39,10 +39,12 @@ SM.motion = (function () {
     });
   }
 
-  /* ---------- Parallax al hacer scroll + sello giratorio ---------- */
+  /* ---------- Parallax al hacer scroll (solo compu: en el celular el
+     scroll lo resuelve la placa de video y un parallax por JavaScript
+     llega un cuadro tarde y se nota como temblor) ---------- */
   function parallaxScroll() {
     const elementos = $$("[data-parallax]");
-    const sello = $(".hero__seal-text");
+    if (!elementos.length) return;
     const visibles = new Set();
 
     if ("IntersectionObserver" in window) {
@@ -52,13 +54,17 @@ SM.motion = (function () {
       elementos.forEach((el) => io.observe(el.parentElement));
     }
 
-    const actualizar = () => {
+    // Lectura: posiciones de los que están en pantalla
+    const medir = () => {
       const vh = window.innerHeight;
+      return elementos
+        .filter((el) => !visibles.size || visibles.has(el.parentElement))
+        .map((el) => ({ el, r: el.parentElement.getBoundingClientRect(), vh }));
+    };
 
-      elementos.forEach((el) => {
-        const contenedor = el.parentElement;
-        if (visibles.size && !visibles.has(contenedor)) return;
-        const r = contenedor.getBoundingClientRect();
+    // Escritura: desplazamientos
+    const aplicar = (lista) => {
+      lista.forEach(({ el, r, vh }) => {
         const velocidad = parseFloat(el.dataset.parallax) || 0;
         const centro = (r.top + r.height / 2 - vh / 2) / vh;
         let desplazamiento = -centro * velocidad * vh;
@@ -69,13 +75,9 @@ SM.motion = (function () {
         }
         el.style.setProperty("--py", `${desplazamiento.toFixed(1)}px`);
       });
-
-      if (sello) sello.style.setProperty("--seal-rot", `${(window.scrollY * 0.12).toFixed(1)}deg`);
     };
 
-    window.addEventListener("scroll", rafThrottle(actualizar), { passive: true });
-    window.addEventListener("resize", rafThrottle(actualizar));
-    actualizar();
+    SM.dom.alScroll(aplicar, medir);
   }
 
   /* ---------- Botones magnéticos ---------- */
@@ -151,28 +153,42 @@ SM.motion = (function () {
     const lista = $("[data-steps]");
     if (!lista) return;
     const items = $$(".step", lista);
+    let ultimo = "";
 
-    const actualizar = () => {
-      const r = lista.getBoundingClientRect();
-      const vh = window.innerHeight;
+    const medir = () => ({ r: lista.getBoundingClientRect(), vh: window.innerHeight });
+    const actualizar = ({ r, vh }) => {
       const p = clamp((vh * 0.78 - r.top) / (r.height * 0.85 + vh * 0.2), 0, 1);
-      lista.style.setProperty("--line-progress", p.toFixed(3));
+      const v = p.toFixed(3);
+      if (v === ultimo) return; // fuera de pantalla no cambia: no tocar estilos
+      ultimo = v;
+      lista.style.setProperty("--line-progress", v);
       items.forEach((item, i) => {
         const umbral = items.length > 1 ? (i / (items.length - 1)) * 0.94 : 0;
         item.classList.toggle("is-active", p > 0.02 && p >= umbral);
       });
     };
 
-    window.addEventListener("scroll", rafThrottle(actualizar), { passive: true });
-    actualizar();
+    SM.dom.alScroll(actualizar, medir);
+  }
+
+  /* ---------- Animaciones sin fin: solo mientras se ven ----------
+     El sello y la cinta de textos giran/corren todo el tiempo. Fuera de
+     pantalla se apagan: el navegador deja de separar la página en capas
+     y dibuja menos (se nota en celulares). */
+  function pausarFueraDePantalla() {
+    const zonas = $$(".hero, .marquee");
+    if (!zonas.length || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver((entradas) => {
+      entradas.forEach((e) => e.target.classList.toggle("is-pausado", !e.isIntersecting));
+    });
+    zonas.forEach((z) => io.observe(z));
   }
 
   function init() {
-    if (!reducedMotion.matches) {
-      if (finePointer.matches) {
-        parallaxMouse();
-        magneticos();
-      }
+    pausarFueraDePantalla();
+    if (!reducedMotion.matches && finePointer.matches) {
+      parallaxMouse();
+      magneticos();
       parallaxScroll();
     }
     contadores();

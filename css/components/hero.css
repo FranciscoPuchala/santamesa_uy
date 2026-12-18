@@ -34,7 +34,7 @@
   width: clamp(420px, 58vw, 860px);
   aspect-ratio: 1;
   border: 1px solid rgba(194, 160, 106, 0.32);
-  transform: translate3d(0, calc(-50% + var(--py, 0px)), 0) rotate(45deg);
+  transform: translate(0, calc(-50% + var(--py, 0px))) rotate(45deg);
   pointer-events: none;
 }
 
@@ -67,7 +67,7 @@
 
 .hero__title .line > span {
   display: inline-block;
-  transform: translate3d(0, 112%, 0);
+  transform: translate(0, 112%);
   transition: transform 1200ms var(--ease-out);
   transition-delay: calc(120ms + var(--i, 0) * 120ms);
 }
@@ -112,7 +112,7 @@
 /* Elementos que aparecen escalonados después del preloader */
 .hero-fade {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
+  transform: translate(0, 22px);
   transition:
     opacity 900ms var(--ease-out),
     transform 1000ms var(--ease-out);
@@ -167,7 +167,7 @@
   background: var(--c-white);
   box-shadow: var(--sh-paper);
   opacity: 0;
-  transform: translate3d(-30px, 60px, 0) rotate(-20deg);
+  transform: translate(-30px, 60px) rotate(-20deg);
   transition:
     opacity 900ms var(--ease-out) 700ms,
     transform 1400ms var(--ease-out) 700ms,
@@ -276,7 +276,7 @@
   border: 1px solid rgba(255, 255, 255, 0.7);
   box-shadow: var(--sh-2);
   opacity: 0;
-  transform: translate3d(-24px, 0, 0);
+  transform: translate(-24px, 0);
   transition:
     opacity 800ms var(--ease-out) 1400ms,
     transform 1000ms var(--ease-out) 1400ms,

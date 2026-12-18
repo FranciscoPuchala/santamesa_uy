@@ -71,3 +71,12 @@
   transform-origin: 0 50%;
   transform: scaleX(var(--progress, 0));
 }
+
+/* Navegadores que atan animaciones al scroll: la barra se mueve sola,
+   en la tarjeta gráfica y sin JavaScript */
+@supports (animation-timeline: scroll()) {
+  .scroll-progress span {
+    animation: progreso-scroll linear both;
+    animation-timeline: scroll(root);
+  }
+}

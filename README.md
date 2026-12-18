@@ -32,6 +32,20 @@ js/
   main.js                   inicia todo
 ```
 
+## Bocetos para comparar (`propuestas/`)
+
+Abrir `propuestas/index.html`: muestra los tres diseños y lleva a cada uno.
+
+| Boceto | Dónde | Idea |
+|---|---|---|
+| 1 · Editorial | `index.html` (el sitio principal) | una sola página animada; la ficha se abre en una ventana |
+| 2 · Simple | `propuestas/simple/` | en la línea de Caiamila: fondo blanco, menú con categorías, una página por producto |
+| 3 · Clásica | `propuestas/clasica/` | en la línea de el.aura: cursivas, fotos en arco, catálogo con lista lateral |
+
+Los tres leen los **mismos datos** (`js/data/catalogo.js`, `js/config.js`): un producto cambiado se ve en todos.
+`propuestas/comun/` tiene lo compartido por los bocetos 2 y 3 (navegación por `#`, avisos). Cada boceto tiene su
+`css/` y su `js/vistas.js` (el diseño de cada página). Cuando se elija uno, los otros se pueden borrar.
+
 ## Cómo editar
 
 | Quiero… | Archivo |

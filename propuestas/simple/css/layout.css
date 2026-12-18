@@ -1,0 +1,468 @@
+/* =========================================================
+   BOCETO "SIMPLE" · Estructura: barra, cabecera, menú, pie
+   ========================================================= */
+
+/* ---------- Barra de aviso ---------- */
+.barra-aviso {
+  background: var(--verde);
+  color: #f3efe9;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 9px var(--margen);
+}
+
+/* ---------- Cabecera ---------- */
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--blanco);
+  border-bottom: 1px solid var(--linea);
+}
+
+.cabecera__fila {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: 76px;
+}
+
+.cabecera__menu {
+  justify-self: start;
+}
+
+.cabecera__acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.logo {
+  display: grid;
+  justify-items: center;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto;
+  column-gap: 10px;
+  align-items: center;
+  color: var(--tinta);
+}
+
+.logo__marca {
+  grid-row: 1 / 3;
+  width: 38px;
+  height: 38px;
+  color: var(--acento);
+}
+
+.logo__nombre {
+  font-family: var(--f-marca);
+  font-size: 1.55rem;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  justify-self: start;
+}
+
+.logo__bajada {
+  font-size: 0.62rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--gris);
+  justify-self: start;
+}
+
+.icono-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--tinta);
+  transition: background-color 200ms ease;
+}
+
+.icono-btn:hover {
+  background: var(--crema);
+}
+
+.hamburguesa {
+  display: grid;
+  gap: 5px;
+  width: 20px;
+}
+
+.hamburguesa i {
+  display: block;
+  height: 1.5px;
+  background: currentColor;
+}
+
+/* ---------- Navegación por categorías (compu) ---------- */
+.nav {
+  display: none;
+  border-top: 1px solid var(--linea);
+}
+
+.nav__lista {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 clamp(14px, 2.2vw, 34px);
+}
+
+.nav__item {
+  position: relative;
+}
+
+.nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 12px) / 0 1px no-repeat;
+  transition:
+    color 200ms ease,
+    background-size 300ms var(--ease);
+}
+
+.nav__link:hover,
+.nav__link.is-activo {
+  color: var(--tinta);
+  background-size: 100% 1px;
+}
+
+.nav__flecha {
+  width: 7px;
+  height: 7px;
+  border-right: 1.3px solid currentColor;
+  border-bottom: 1.3px solid currentColor;
+  rotate: 45deg;
+  translate: 0 -2px;
+}
+
+/* Desplegable de subcategorías */
+.nav__sub {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  min-width: 230px;
+  padding: 10px 0;
+  background: var(--blanco);
+  border: 1px solid var(--linea);
+  box-shadow: var(--sombra);
+  opacity: 0;
+  visibility: hidden;
+  translate: -50% 6px;
+  transition:
+    opacity 180ms ease,
+    translate 220ms var(--ease),
+    visibility 0s 220ms;
+}
+
+.nav__item:hover .nav__sub,
+.nav__item:focus-within .nav__sub {
+  opacity: 1;
+  visibility: visible;
+  translate: -50% 0;
+  transition:
+    opacity 180ms ease,
+    translate 220ms var(--ease),
+    visibility 0s;
+}
+
+.nav__sub a {
+  display: block;
+  padding: 9px 22px;
+  font-size: 0.92rem;
+  color: var(--tinta-suave);
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.nav__sub a:hover {
+  background: var(--crema);
+  color: var(--tinta);
+}
+
+/* ---------- Buscador ---------- */
+.buscador {
+  border-top: 1px solid var(--linea);
+  background: var(--crema);
+}
+
+.buscador:not([hidden]) {
+  animation: baja 260ms var(--ease);
+}
+
+.buscador__fila {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 12px;
+  color: var(--gris);
+}
+
+.buscador input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 4px;
+  font-size: 1rem;
+  color: var(--tinta);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--linea);
+  outline: none;
+}
+
+.buscador input:focus {
+  border-bottom-color: var(--tinta);
+}
+
+@keyframes baja {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+
+/* ---------- Menú de celular ---------- */
+html:has(.menu-movil[open]) {
+  overflow: hidden;
+}
+
+.menu-movil {
+  width: min(86vw, 360px);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--blanco);
+  color: var(--tinta);
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-movil:not([open]) {
+  display: none;
+}
+
+.menu-movil[open] {
+  animation: entra-izq 300ms var(--ease);
+}
+
+.menu-movil::backdrop {
+  background: rgba(42, 35, 33, 0.45);
+}
+
+.menu-movil__cabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 12px 14px 22px;
+  border-bottom: 1px solid var(--linea);
+}
+
+.menu-movil__titulo {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+.menu-movil__nav {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 0;
+}
+
+.menu-movil__nav > a,
+.menu-movil__nav summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 0 22px;
+  font-family: var(--f-titulo);
+  font-size: 1.3rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.menu-movil__nav summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu-movil__nav summary .nav__flecha {
+  transition: rotate 200ms ease;
+}
+
+.menu-movil__nav details[open] summary .nav__flecha {
+  rotate: 225deg;
+  translate: 0 2px;
+}
+
+.menu-movil__nav details a {
+  display: block;
+  padding: 10px 22px 10px 38px;
+  color: var(--tinta-suave);
+}
+
+.menu-movil__nav .is-activo {
+  color: var(--acento);
+}
+
+.menu-movil__pie {
+  padding: 18px 22px calc(18px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--linea);
+}
+
+@keyframes entra-izq {
+  from {
+    translate: -100% 0;
+  }
+}
+
+/* ---------- Contenido ---------- */
+.contenido {
+  min-height: 60vh;
+  outline: none;
+}
+
+.contenido > * {
+  animation: aparece 380ms var(--ease) backwards;
+}
+
+@keyframes aparece {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+.cargando,
+.aviso-error {
+  padding: 120px var(--margen);
+  text-align: center;
+  color: var(--gris);
+}
+
+/* ---------- Pie ---------- */
+.pie {
+  margin-top: clamp(64px, 8vw, 110px);
+  background: var(--verde);
+  color: #d9dfd9;
+  font-size: 0.95rem;
+}
+
+/* Si la página termina con la franja de Instagram, el pie va pegado */
+.contenido:has(> .instagram:last-child) + .pie {
+  margin-top: 0;
+}
+
+.pie__grilla {
+  display: grid;
+  gap: 36px;
+  padding-block: 56px 40px;
+}
+
+.pie__logo {
+  width: 42px;
+  height: 42px;
+  color: #e2c4a4;
+  margin-bottom: 10px;
+}
+
+.pie__nombre {
+  font-family: var(--f-marca);
+  font-size: 1.4rem;
+  color: #fbf7f3;
+  margin-bottom: 6px;
+}
+
+.pie__marca p:last-child {
+  max-width: 34ch;
+}
+
+.pie__titulo {
+  font-family: var(--f-texto);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fbf7f3;
+  margin-bottom: 14px;
+}
+
+.pie__lista {
+  display: grid;
+  gap: 4px;
+}
+
+.pie__lista a {
+  display: inline-block;
+  padding-block: 6px;
+  transition: color 150ms ease;
+}
+
+.pie__lista a:hover {
+  color: #e2c4a4;
+}
+
+.pie__legal {
+  padding-block: 20px calc(20px + env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(251, 247, 243, 0.16);
+  font-size: 0.8rem;
+  color: #b9c4bc;
+}
+
+/* ---------- Compu ---------- */
+@media (min-width: 960px) {
+  .cabecera__menu {
+    visibility: hidden;
+  }
+
+  .nav {
+    display: block;
+  }
+
+  .logo__marca {
+    width: 44px;
+    height: 44px;
+  }
+
+  .logo__nombre {
+    font-size: 1.85rem;
+  }
+
+  .pie__grilla {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .logo__marca {
+    width: 32px;
+    height: 32px;
+  }
+
+  .logo__nombre {
+    font-size: 1.3rem;
+  }
+
+  .logo__bajada {
+    letter-spacing: 0.26em;
+  }
+}

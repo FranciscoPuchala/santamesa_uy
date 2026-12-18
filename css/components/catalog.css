@@ -4,7 +4,7 @@
 
 .catalog__toolbar {
   position: sticky;
-  top: var(--sticky-top, var(--header-h));
+  top: var(--header-h);
   z-index: var(--z-float);
   display: grid;
   gap: var(--sp-3);
@@ -17,6 +17,11 @@
     top var(--dur-3) var(--ease-out),
     border-color var(--dur-3) var(--ease-out),
     box-shadow var(--dur-3) var(--ease-out);
+}
+
+/* Al bajar, el header se esconde y la barra sube hasta arriba */
+.header-oculto .catalog__toolbar {
+  top: 0;
 }
 
 .catalog__toolbar.is-stuck {

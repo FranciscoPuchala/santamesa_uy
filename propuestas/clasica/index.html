@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es-UY" data-raiz="../../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Santa Mesa · Catálogo</title>
+  <meta name="description" content="Servilletas de papel con diseño, de Comunión, de ocasiones y para decoupage. Souvenirs de Comunión y Bautismo hand made y accesorios de mesa. Envíos a todo Uruguay.">
+  <meta name="theme-color" content="#fbf3ef">
+
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Marcellus&display=swap">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="../comun/css/avisos.css">
+
+  <!-- Datos y servicios compartidos con el catálogo principal -->
+  <script defer src="../../js/config.js"></script>
+  <script defer src="../../js/data/catalogo.js"></script>
+  <script defer src="../../js/utils/dom.js"></script>
+  <script defer src="../../js/services/catalogo.service.js"></script>
+  <script defer src="../../js/modules/toast.js"></script>
+  <script defer src="../../js/modules/contacto.js"></script>
+  <script defer src="../comun/js/tienda.js"></script>
+  <!-- Diseño de este boceto -->
+  <script defer src="js/vistas.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="logo-mark" viewBox="0 0 100 100">
+      <g fill="none" stroke="currentColor" stroke-width="1.3">
+        <path d="M50 6.4 88 44.4 50 82.4 12 44.4Z" />
+        <path d="M50 12 88 50 50 88 12 50Z" />
+        <path d="M50 17.6 88 55.6 50 93.6 12 55.6Z" />
+        <path d="M50.5 72C50.2 60 50 45 50.6 30" stroke-linecap="round" />
+      </g>
+      <g fill="currentColor">
+        <path d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" transform="translate(50.35 64) rotate(-125)" />
+        <path d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" transform="translate(50.3 60) rotate(-55)" />
+        <path d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" transform="translate(50.2 55) rotate(-122) scale(1.05)" />
+        <path d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" transform="translate(50.15 51) rotate(-58) scale(1.05)" />
+        <path d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" transform="translate(50.1 46) rotate(-120)" />
+        <path d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" transform="translate(50.15 42) rotate(-60) scale(.95)" />
+        <path d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" transform="translate(50.3 37.5) rotate(-115) scale(.85)" />
+        <path d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" transform="translate(50.45 34) rotate(-65) scale(.8)" />
+        <path d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" transform="translate(50.6 30.5) rotate(-88) scale(.7)" />
+      </g>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5" /><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" /></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7" /><circle cx="7" cy="17.5" r="1.8" /><circle cx="17" cy="17.5" r="1.8" /></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" /></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z" /></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /><path d="M17.4 6.6h.01" stroke-width="2.4" /></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.69.25-1.29.18-1.41-.08-.12-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41Z" /></symbol>
+  </svg>
+
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <div class="franja">
+    <p><span>Envíos a todo Uruguay</span><span class="franja__rombo" aria-hidden="true"></span><span>Venta por unidad</span><span class="franja__rombo" aria-hidden="true"></span><span>Souvenirs hand made</span></p>
+  </div>
+
+  <header class="cabecera" data-cabecera>
+    <div class="cabecera__fila contenedor">
+      <a class="logo" href="#" aria-label="Santa Mesa, ir al inicio">
+        <svg class="logo__marca" aria-hidden="true"><use href="#logo-mark" /></svg>
+        <span class="logo__nombre">Santa Mesa</span>
+      </a>
+
+      <nav class="nav" aria-label="Principal">
+        <ul class="nav__lista">
+          <li><a class="nav__link" href="#" data-ruta="inicio">Inicio</a></li>
+          <li class="nav__mega-item">
+            <a class="nav__link" href="#catalogo" aria-haspopup="true">Colecciones <span class="flecha" aria-hidden="true"></span></a>
+            <div class="mega">
+              <div class="mega__grilla contenedor" data-mega></div>
+            </div>
+          </li>
+          <li><a class="nav__link" href="#catalogo">Todo el catálogo</a></li>
+        </ul>
+      </nav>
+
+      <div class="cabecera__acciones">
+        <button class="icono-btn" type="button" aria-label="Buscar" aria-expanded="false" aria-controls="buscador" data-abrir-busqueda>
+          <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+        </button>
+        <a class="icono-btn cabecera__ig" href="https://www.instagram.com/santamesa_servilletas.uy/" target="_blank" rel="noopener" aria-label="Instagram de Santa Mesa (se abre en otra pestaña)">
+          <svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg>
+        </a>
+        <button class="icono-btn cabecera__menu" type="button" aria-label="Abrir menú" data-abrir-menu>
+          <span class="hamburguesa" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+
+    <form class="buscador" id="buscador" role="search" data-buscador hidden>
+      <div class="buscador__fila contenedor">
+        <label class="sr-only" for="buscar-texto">Buscar en el catálogo</label>
+        <input id="buscar-texto" type="search" placeholder="¿Qué estás buscando?" autocomplete="off" enterkeyhint="search">
+        <button class="btn btn--chico" type="submit">Buscar</button>
+      </div>
+    </form>
+  </header>
+
+  <dialog class="menu" aria-label="Menú" data-menu>
+    <div class="menu__cabeza contenedor">
+      <span class="logo logo--chico">
+        <svg class="logo__marca" aria-hidden="true"><use href="#logo-mark" /></svg>
+        <span class="logo__nombre">Santa Mesa</span>
+      </span>
+      <button class="icono-btn" type="button" aria-label="Cerrar menú" data-cerrar-menu>
+        <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+      </button>
+    </div>
+    <nav class="menu__nav contenedor" aria-label="Colecciones" data-menu-nav></nav>
+  </dialog>
+
+  <main id="contenido" class="contenido" tabindex="-1" data-vista>
+    <p class="cargando">Cargando catálogo…</p>
+  </main>
+
+  <footer class="pie">
+    <div class="pie__interior contenedor">
+      <svg class="pie__logo" aria-hidden="true"><use href="#logo-mark" /></svg>
+      <p class="pie__nombre">Santa Mesa</p>
+      <p class="pie__bajada">Paper Napkins · Uruguay</p>
+      <ul class="pie__links" data-pie-categorias></ul>
+      <p class="pie__contacto">
+        <a href="https://www.instagram.com/santamesa_servilletas.uy/" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg> @santamesa_servilletas.uy
+        </a>
+        <a href="#" data-contacto="general" data-solo-whatsapp>
+          <svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg> WhatsApp
+        </a>
+      </p>
+      <p class="pie__legal">© <span data-year>2026</span> Santa Mesa · Envíos a todo Uruguay</p>
+    </div>
+  </footer>
+
+  <div class="toast-region" popover="manual" aria-live="polite" aria-atomic="false" data-toasts></div>
+</body>
+</html>

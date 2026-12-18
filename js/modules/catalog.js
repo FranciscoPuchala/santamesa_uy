@@ -8,7 +8,7 @@ window.SM = window.SM || {};
 SM.catalog = (function () {
   "use strict";
 
-  const { $, $$, escapeHtml, normalizar, formatearPrecio, plural, debounce, reducedMotion, rafThrottle } = SM.dom;
+  const { $, $$, escapeHtml, normalizar, formatearPrecio, plural, debounce, reducedMotion } = SM.dom;
   const EASE = "cubic-bezier(.22,1,.36,1)";
 
   const estado = { categoria: "todas", sub: null, busqueda: "" };
@@ -16,6 +16,20 @@ SM.catalog = (function () {
   let el = {};
   let token = 0;
   let primerRender = true;
+
+  /* Entrada de las tarjetas la primera vez que se acercan a la pantalla */
+  const ioTarjetas =
+    "IntersectionObserver" in window && !reducedMotion.matches
+      ? new IntersectionObserver(
+          (entradas) =>
+            entradas.forEach((e) => {
+              if (!e.isIntersecting) return;
+              ioTarjetas.unobserve(e.target);
+              e.target.classList.add("is-in");
+            }),
+          { rootMargin: "0px 0px 80px 0px" }
+        )
+      : null;
 
   /* ---------- Datos ---------- */
   function filtrar() {
@@ -211,22 +225,20 @@ SM.catalog = (function () {
     if (!animar) {
       const nodos = lista.map(tarjeta);
       el.grilla.replaceChildren(...nodos);
-      nodos.forEach((n, i) => {
-        if (primerRender) {
-          n.setAttribute("data-reveal", "");
+      if (primerRender && ioTarjetas) {
+        nodos.forEach((n, i) => {
           n.style.setProperty("--i", i % 4);
-          SM.reveal.observar(n);
-        } else {
-          n.classList.add("is-visible");
-        }
-      });
+          ioTarjetas.observe(n);
+        });
+      }
       return;
     }
 
     const actuales = $$(".product-card", el.grilla);
     const ids = new Set(lista.map((p) => p.id));
     const salientes = actuales.filter((n) => !ids.has(n.dataset.id));
-    actuales.forEach((n) => n.classList.add("is-visible"));
+    // Al filtrar, la entrada la maneja la animación FLIP
+    if (ioTarjetas) cache.forEach((n) => ioTarjetas.unobserve(n));
 
     if (salientes.length) {
       await Promise.all(
@@ -251,12 +263,14 @@ SM.catalog = (function () {
     });
 
     const nodos = lista.map(tarjeta);
-    nodos.forEach((n) => n.getAnimations().forEach((a) => a.cancel()));
+    nodos.forEach((n) => {
+      n.getAnimations().forEach((a) => a.cancel());
+      n.classList.remove("is-in");
+    });
     el.grilla.replaceChildren(...nodos);
 
     let entrantes = 0;
     nodos.forEach((n) => {
-      n.classList.add("is-visible");
       const previo = antes.get(n.dataset.id);
       if (previo) {
         const ahora = n.getBoundingClientRect();
@@ -368,11 +382,14 @@ SM.catalog = (function () {
     });
 
     // Barra pegajosa: sombra cuando queda fija
-    const revisarFija = rafThrottle(() => {
-      const tope = parseFloat(getComputedStyle(el.barra).top) || 0;
-      el.barra.classList.toggle("is-stuck", el.barra.getBoundingClientRect().top <= tope + 1);
-    });
-    window.addEventListener("scroll", revisarFija, { passive: true });
+    const header = $(".site-header");
+    SM.dom.alScroll(
+      ({ top, tope }) => el.barra.classList.toggle("is-stuck", top <= tope + 1),
+      () => ({
+        top: el.barra.getBoundingClientRect().top,
+        tope: header && !header.classList.contains("is-hidden") ? header.offsetHeight : 0,
+      })
+    );
 
     window.addEventListener("resize", debounce(() => moverIndicador(false), 120));
     if (document.fonts) document.fonts.ready.then(() => moverIndicador(false));
