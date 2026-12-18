@@ -24,7 +24,7 @@ SM.productModal = (function () {
   function claseEtiqueta(t) {
     const n = SM.dom.normalizar(t);
     if (n === "nuevo") return "tag--accent";
-    if (n === "hand made") return "tag--sage";
+    if (n === "hecho a mano") return "tag--sage";
     if (n === "para regalar") return "tag--gold";
     return "";
   }

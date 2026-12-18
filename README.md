@@ -1,6 +1,6 @@
 # Santa Mesa · Catálogo online
 
-Catálogo web de **Santa Mesa** (servilletas de papel con diseño, accesorios de mesa y souvenirs de Comunión hand made · Uruguay).
+Catálogo web de **Santa Mesa** (servilletas de papel con diseño, accesorios de mesa y souvenirs de Comunión hechos a mano · Uruguay).
 Hecho con HTML, CSS y JavaScript puros: no necesita instalar nada ni compilar.
 
 ## Cómo verlo
