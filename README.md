@@ -38,7 +38,7 @@ Abrir `propuestas/index.html`: muestra los tres diseños y lleva a cada uno.
 
 | Boceto | Dónde | Idea |
 |---|---|---|
-| 1 · Editorial | `index.html` (el sitio principal) | una sola página animada; la ficha se abre en una ventana |
+| 1 · Moderna | `index.html` (el sitio principal) | una sola página animada; la ficha se abre en una ventana |
 | 2 · Simple | `propuestas/simple/` | en la línea de Caiamila: fondo blanco, menú con categorías, una página por producto |
 | 3 · Clásica | `propuestas/clasica/` | en la línea de el.aura: cursivas, fotos en arco, catálogo con lista lateral |
 
