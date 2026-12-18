@@ -130,7 +130,8 @@ SM.catalog = (function () {
     const ind = el.indicador;
     if (!animar) ind.style.transition = "none";
     ind.style.width = `${activo.offsetWidth}px`;
-    ind.style.transform = `translateX(${activo.offsetLeft}px)`;
+    ind.style.height = `${activo.offsetHeight}px`;
+    ind.style.transform = `translate(${activo.offsetLeft}px, ${activo.offsetTop}px)`;
     if (!animar) {
       void ind.offsetWidth;
       ind.style.transition = "";
@@ -218,13 +219,38 @@ SM.catalog = (function () {
   }
 
   /* ---------- Grilla con animación FLIP ---------- */
+
+  /* Animación de salida de cada tarjeta (la deja invisible con fill "forwards").
+     Se guarda aparte porque la tarjeta sale de la página y getAnimations() no
+     devuelve animaciones de nodos desconectados: si no se cancela a mano, al
+     volver a esa categoría la tarjeta reaparece invisible. */
+  const salidas = new WeakMap();
+
+  function cancelarSalida(n) {
+    const a = salidas.get(n);
+    if (a) {
+      a.cancel();
+      salidas.delete(n);
+    }
+  }
+
+  /* Deja la tarjeta en su estado normal y visible antes de volver a mostrarla */
+  function prepararTarjetas(nodos) {
+    nodos.forEach((n) => {
+      cancelarSalida(n);
+      n.classList.remove("is-in");
+    });
+  }
+
   async function actualizarGrilla(lista, animar) {
     const miTurno = ++token;
     $$(".skeleton-card", el.grilla).forEach((s) => s.remove());
 
     if (!animar) {
       const nodos = lista.map(tarjeta);
+      prepararTarjetas(nodos);
       el.grilla.replaceChildren(...nodos);
+      nodos.forEach((n) => n.getAnimations().forEach((a) => a.cancel()));
       if (primerRender && ioTarjetas) {
         nodos.forEach((n, i) => {
           n.style.setProperty("--i", i % 4);
@@ -242,17 +268,18 @@ SM.catalog = (function () {
 
     if (salientes.length) {
       await Promise.all(
-        salientes.map((n) =>
-          n
-            .animate(
-              [
-                { opacity: 1, transform: "scale(1)" },
-                { opacity: 0, transform: "scale(.94)" },
-              ],
-              { duration: 200, easing: "cubic-bezier(.55,0,.75,.25)", fill: "forwards" }
-            )
-            .finished.catch(() => {})
-        )
+        salientes.map((n) => {
+          cancelarSalida(n);
+          const salida = n.animate(
+            [
+              { opacity: 1, transform: "scale(1)" },
+              { opacity: 0, transform: "scale(.94)" },
+            ],
+            { duration: 200, easing: "cubic-bezier(.55,0,.75,.25)", fill: "forwards" }
+          );
+          salidas.set(n, salida);
+          return salida.finished.catch(() => {});
+        })
       );
       if (miTurno !== token) return;
     }
@@ -263,11 +290,10 @@ SM.catalog = (function () {
     });
 
     const nodos = lista.map(tarjeta);
-    nodos.forEach((n) => {
-      n.getAnimations().forEach((a) => a.cancel());
-      n.classList.remove("is-in");
-    });
+    prepararTarjetas(nodos);
     el.grilla.replaceChildren(...nodos);
+    // Ya conectadas, getAnimations() sí ve las animaciones anteriores (FLIP o entrada a medias)
+    nodos.forEach((n) => n.getAnimations().forEach((a) => a.cancel()));
 
     let entrantes = 0;
     nodos.forEach((n) => {
