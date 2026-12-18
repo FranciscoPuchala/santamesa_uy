@@ -115,9 +115,6 @@ SM.header = (function () {
         menuBtn.focus();
       }
     });
-    document.addEventListener("click", (e) => {
-      if (menuAbierto && e.target.closest("[data-open-pedido]")) cerrarMenu();
-    });
     window.matchMedia("(min-width: 960px)").addEventListener("change", (e) => {
       if (e.matches) cerrarMenu();
     });

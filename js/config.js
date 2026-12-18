@@ -19,7 +19,7 @@ SM.config = {
    * WhatsApp en formato internacional, solo números (sin +, espacios ni guiones).
    * Ejemplo para un celular uruguayo 099 123 456  →  "59899123456"
    * Mientras esté vacío, los botones de contacto llevan al chat de Instagram
-   * (y el pedido se copia para pegarlo ahí).
+   * (y el mensaje con el producto se copia para pegarlo ahí).
    */
   whatsapp: "",
 
@@ -27,7 +27,4 @@ SM.config = {
     codigo: "UYU",
     locale: "es-UY",
   },
-
-  // Dónde se guarda el pedido en el navegador del cliente
-  claveAlmacenamiento: "santamesa:pedido:v1",
 };

@@ -6,7 +6,26 @@
 
   const { $, $$ } = SM.dom;
 
+  /* Links internos (#catalogo, #historia…): desplazan sin escribir la
+     dirección, así al recargar o volver a abrir la página empieza arriba.
+     #producto/… y #coleccion/… los manejan la ficha y el catálogo. */
+  function linksInternos() {
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const id = a.getAttribute("href").slice(1);
+      const destino = id && !id.includes("/") && document.getElementById(id);
+      if (!destino) return;
+      e.preventDefault();
+      SM.dom.scrollA(destino);
+      // El foco acompaña al salto (teclado y lectores de pantalla)
+      if (!destino.hasAttribute("tabindex")) destino.setAttribute("tabindex", "-1");
+      destino.focus({ preventScroll: true });
+    });
+  }
+
   // 1. Interfaz que no depende de los productos
+  linksInternos();
   SM.contacto.init();
   SM.reveal.init();
   SM.header.init();
@@ -23,7 +42,6 @@
     ]);
     SM.store.cargar(categorias, productos);
 
-    SM.pedido.init();
     SM.productModal.init();
     SM.catalog.init();
   } catch (error) {

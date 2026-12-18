@@ -111,9 +111,7 @@ em,
 .stat__num,
 .hero__chip strong,
 .chip sup,
-.badge,
-.price,
-.qty output,
-.pedido-fab__count {
+.subchip sup,
+.price {
   font-variant-numeric: lining-nums tabular-nums;
 }

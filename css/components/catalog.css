@@ -11,9 +11,7 @@
   margin-inline: calc(var(--gutter) * -1);
   margin-bottom: var(--sp-6);
   padding: var(--sp-3) var(--gutter);
-  background: rgba(246, 238, 231, 0.9);
-  backdrop-filter: blur(14px) saturate(1.2);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  background: rgba(246, 238, 231, 0.97);
   border-bottom: 1px solid transparent;
   transition:
     top var(--dur-3) var(--ease-out),
@@ -103,6 +101,65 @@
   color: var(--color-on-primary);
   border-color: transparent;
   background: transparent;
+}
+
+/* ---------- Subcategorías (aparecen al elegir una colección que las tiene) ---------- */
+.subfilters {
+  display: flex;
+  gap: var(--sp-2);
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+  animation: rise-in 420ms var(--ease-out);
+}
+
+.subfilters::-webkit-scrollbar {
+  display: none;
+}
+
+.subfilters[hidden] {
+  display: none;
+}
+
+.subchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 var(--sp-4);
+  border-radius: var(--r-pill);
+  border: 1px dashed var(--color-border-strong);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-text-soft);
+  transition:
+    color var(--dur-2) var(--ease-out),
+    background-color var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out);
+}
+
+.subchip sup {
+  font-size: 0.66rem;
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover: hover) {
+  .subchip:hover {
+    color: var(--color-text);
+    background: rgba(255, 255, 255, 0.6);
+  }
+}
+
+.subchip[aria-pressed="true"] {
+  border-style: solid;
+  border-color: var(--c-caramel-500);
+  background: var(--c-blush-50);
+  color: var(--c-caramel-700);
 }
 
 /* ---------- Buscador ---------- */
@@ -251,6 +308,10 @@
 .catalog__empty p {
   max-width: 40ch;
   color: var(--color-text-muted);
+}
+
+.catalog__empty.is-soon .icon {
+  color: var(--c-caramel-500);
 }
 
 .catalog__empty--full {

@@ -28,13 +28,12 @@ SM.contacto = (function () {
       return "¡Hola Santa Mesa! Vi el catálogo y quería hacerles una consulta.";
     },
 
-    producto(p, cantidad = 1) {
-      const cat = SM.store.categoria(p.categoria);
+    producto(p) {
       const link = linkProducto(p);
       return [
-        "¡Hola Santa Mesa! Me interesa este producto:",
+        "¡Hola Santa Mesa! Me interesa este diseño:",
         "",
-        `• ${cantidad} × ${p.nombre} (${cat.nombre})`,
+        `• ${p.nombre} (${SM.store.rotulo(p)})`,
         link ? `  ${link}` : null,
         "",
         "¿Me confirman precio y disponibilidad? ¡Gracias!",
@@ -43,22 +42,6 @@ SM.contacto = (function () {
         .join("\n");
     },
 
-    pedido(lineas, notas) {
-      const items = lineas.map(({ p, cantidad }) => {
-        const cat = SM.store.categoria(p.categoria);
-        return `• ${cantidad} × ${p.nombre} (${cat.nombre})`;
-      });
-      return [
-        "¡Hola Santa Mesa! Quiero hacer este pedido:",
-        "",
-        ...items,
-        notas && notas.trim() ? `\nComentarios: ${notas.trim()}` : null,
-        "",
-        "¿Me confirman precio y disponibilidad? ¡Gracias!",
-      ]
-        .filter((l) => l !== null)
-        .join("\n");
-    },
   };
 
   async function enviar(texto) {

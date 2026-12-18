@@ -13,7 +13,6 @@ SM.productModal = (function () {
 
   let dialogo, contenido;
   let actual = null;
-  let cantidad = 1;
   let apilado = false; // true si abrimos con pushState (el "atrás" lo cierra)
 
   const idDesdeHash = () => {
@@ -24,7 +23,7 @@ SM.productModal = (function () {
   function claseEtiqueta(t) {
     const n = SM.dom.normalizar(t);
     if (n === "nuevo") return "tag--accent";
-    if (n === "hecho a mano") return "tag--sage";
+    if (n === "hand made") return "tag--sage";
     if (n === "para regalar") return "tag--gold";
     return "";
   }
@@ -35,9 +34,7 @@ SM.productModal = (function () {
   }
 
   function render(p) {
-    const cat = SM.store.categoria(p.categoria);
     const precio = formatearPrecio(p.precio);
-    const enPedido = SM.pedido.cantidadDe(p.id);
     const esServilleta = p.presentacion === "servilleta";
     const canal = SM.contacto.canal;
     const icono = SM.contacto.tieneWhatsApp ? "i-whatsapp" : "i-instagram";
@@ -65,7 +62,7 @@ SM.productModal = (function () {
       </div>
 
       <div class="product-modal__info">
-        <p class="eyebrow">${escapeHtml(cat.nombre)}</p>
+        <p class="eyebrow">${escapeHtml(SM.store.rotulo(p))}</p>
         <h2 class="product-modal__title" id="pm-title">${escapeHtml(p.nombre)}</h2>
         ${
           p.etiquetas.length
@@ -81,18 +78,9 @@ SM.productModal = (function () {
           <small>${escapeHtml(p.tipo || "")}</small>
         </div>
         <div class="product-modal__actions">
-          <div class="qty" role="group" aria-label="Cantidad">
-            <button type="button" data-qty="-1" aria-label="Restar uno"><svg class="icon" aria-hidden="true"><use href="#i-minus"></use></svg></button>
-            <output data-qty-value aria-live="polite">1</output>
-            <button type="button" data-qty="1" aria-label="Sumar uno"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></button>
-          </div>
-          <button type="button" class="btn btn--primary" data-modal-add>
-            <svg class="icon" aria-hidden="true"><use href="#i-bag"></use></svg>
-            <span data-add-label>${enPedido ? "Sumar más a mi pedido" : "Agregar a mi pedido"}</span>
-          </button>
-          <button type="button" class="btn btn--ghost" data-modal-consultar>
+          <button type="button" class="btn btn--primary" data-modal-consultar>
             <svg class="icon" aria-hidden="true"><use href="#${icono}"></use></svg>
-            Consultar por ${canal}
+            <span>Consultar por ${canal}</span>
           </button>
         </div>
         <button type="button" class="link-underline product-modal__share" data-modal-share>
@@ -137,26 +125,8 @@ SM.productModal = (function () {
     const thumb = e.target.closest("[data-thumb]");
     if (thumb) return cambiarFoto(Number(thumb.dataset.thumb));
 
-    const qty = e.target.closest("[data-qty]");
-    if (qty) {
-      cantidad = Math.min(99, Math.max(1, cantidad + Number(qty.dataset.qty)));
-      $("[data-qty-value]", contenido).textContent = cantidad;
-      return;
-    }
-
-    const agregarBtn = e.target.closest("[data-modal-add]");
-    if (agregarBtn) {
-      SM.pedido.agregar(actual.id, cantidad, { origen: $("[data-stage] img", contenido) });
-      const label = $("[data-add-label]", agregarBtn);
-      label.textContent = "¡Agregado!";
-      setTimeout(() => {
-        if (label.isConnected) label.textContent = "Sumar más a mi pedido";
-      }, 1600);
-      return;
-    }
-
     if (e.target.closest("[data-modal-consultar]")) {
-      return SM.contacto.enviar(SM.contacto.mensajes.producto(actual, cantidad));
+      return SM.contacto.enviar(SM.contacto.mensajes.producto(actual));
     }
 
     if (e.target.closest("[data-modal-share]")) return compartir();
@@ -166,7 +136,6 @@ SM.productModal = (function () {
   function abrir(p, { desdeHash = false } = {}) {
     if (!p) return;
     actual = p;
-    cantidad = 1;
     render(p);
 
     if (!desdeHash) {
@@ -194,7 +163,7 @@ SM.productModal = (function () {
       history.back(); // popstate se encarga de cerrar
     } else {
       cerrar();
-      history.replaceState(null, "", `${location.pathname}${location.search}#catalogo`);
+      history.replaceState(null, "", `${location.pathname}${location.search}`);
     }
   }
 

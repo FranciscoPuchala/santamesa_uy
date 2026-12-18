@@ -1,7 +1,7 @@
 /* =========================================================
    Catálogo: colecciones, filtros, buscador y grilla.
    Al filtrar, las tarjetas se reacomodan con animación FLIP.
-   Cada colección tiene su link: #coleccion/<id>
+   Cada colección tiene su link: #coleccion/<id> o #coleccion/<id>/<subcategoría>
    ========================================================= */
 window.SM = window.SM || {};
 
@@ -11,7 +11,7 @@ SM.catalog = (function () {
   const { $, $$, escapeHtml, normalizar, formatearPrecio, plural, debounce, reducedMotion, rafThrottle } = SM.dom;
   const EASE = "cubic-bezier(.22,1,.36,1)";
 
-  const estado = { categoria: "todas", busqueda: "" };
+  const estado = { categoria: "todas", sub: null, busqueda: "" };
   const cache = new Map();
   let el = {};
   let token = 0;
@@ -23,6 +23,7 @@ SM.catalog = (function () {
     return SM.store.productos.filter(
       (p) =>
         (estado.categoria === "todas" || p.categoria === estado.categoria) &&
+        (!estado.sub || p.subcategoria === estado.sub) &&
         palabras.every((w) => p._busqueda.includes(w))
     );
   }
@@ -41,15 +42,22 @@ SM.catalog = (function () {
     cont.innerHTML = SM.store.categorias
       .map((c, i) => {
         const n = SM.store.contar(c.id);
+        const portada = c.portada
+          ? `<img src="${escapeHtml(c.portada)}" alt="" width="640" height="640" loading="lazy" decoding="async">`
+          : `<span class="collection-card__soon" aria-hidden="true"><svg class="collection-card__mark"><use href="#logo-mark"></use></svg></span>`;
+        const subs = c.subcategorias.length
+          ? `<p class="collection-card__subs">${c.subcategorias.map((s) => escapeHtml(s.nombre)).join(" · ")}</p>`
+          : "";
         return `
-        <a class="collection-card" href="#coleccion/${escapeHtml(c.id)}" data-filtro="${escapeHtml(c.id)}" data-reveal data-i="${i}">
+        <a class="collection-card${n ? "" : " is-soon"}" href="#coleccion/${escapeHtml(c.id)}" data-filtro="${escapeHtml(c.id)}" data-reveal data-i="${i % 4}">
           <div class="collection-card__media">
-            <img src="${escapeHtml(c.portada)}" alt="" width="640" height="640" loading="lazy" decoding="async">
-            <span class="collection-card__count">${plural(n, "diseño", "diseños")}</span>
+            ${portada}
+            <span class="collection-card__count">${n ? plural(n, "diseño", "diseños") : "Muy pronto"}</span>
           </div>
           <div class="collection-card__body">
             <h3 class="collection-card__title">${tituloColeccion(c)}</h3>
             <p class="collection-card__desc">${escapeHtml(c.descripcion)}</p>
+            ${subs}
             <span class="collection-card__cta">Ver colección <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
           </div>
         </a>`;
@@ -83,6 +91,25 @@ SM.catalog = (function () {
     });
   }
 
+  function renderSubfiltros() {
+    const cat = estado.categoria === "todas" ? null : SM.store.categoria(estado.categoria);
+    const subs = cat ? cat.subcategorias : [];
+    el.subfiltros.hidden = !subs.length;
+    if (!subs.length) {
+      el.subfiltros.replaceChildren();
+      return;
+    }
+    const opciones = [{ id: "", nombre: "Todas", n: SM.store.contar(cat.id) }].concat(
+      subs.map((s) => ({ id: s.id, nombre: s.nombre, n: SM.store.contar(cat.id, s.id) }))
+    );
+    el.subfiltros.innerHTML = opciones
+      .map(
+        (o) =>
+          `<button type="button" class="subchip" data-sub="${escapeHtml(o.id)}" aria-pressed="${String((estado.sub || "") === o.id)}">${escapeHtml(o.nombre)} <sup>${o.n}</sup></button>`
+      )
+      .join("");
+  }
+
   function moverIndicador(animar = true) {
     const activo = $('[aria-pressed="true"]', el.filtros);
     if (!activo) return;
@@ -103,13 +130,21 @@ SM.catalog = (function () {
     }
   }
 
-  function setCategoria(id, { desplazar = false } = {}) {
-    if (id !== "todas" && !SM.store.categorias.some((c) => c.id === id)) id = "todas";
+  /* ruta: "todas", "ocasiones" u "ocasiones/navidad" */
+  function setCategoria(ruta, { desplazar = false } = {}) {
+    const r = ruta === "todas" ? null : SM.store.resolver(ruta);
+    const id = r ? r.categoria : "todas";
+    const cambioCategoria = id !== estado.categoria;
     estado.categoria = id;
+    estado.sub = r ? r.sub : null;
     $$(".chip", el.filtros).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filtro === id)));
+    if (cambioCategoria || el.subfiltros.hidden) renderSubfiltros();
+    else $$(".subchip", el.subfiltros).forEach((b) => b.setAttribute("aria-pressed", String((estado.sub || "") === b.dataset.sub)));
     moverIndicador();
     aplicar();
-    history.replaceState(history.state, "", id === "todas" ? "#catalogo" : `#coleccion/${id}`);
+    // Filtrar no cambia la dirección (así al recargar la página abre arriba).
+    // Si se entró con un link de colección, se limpia para no repetir el salto.
+    if (/^#coleccion\//.test(location.hash)) history.replaceState(history.state, "", location.pathname + location.search);
     if (desplazar) SM.dom.scrollA("#catalogo");
   }
 
@@ -145,7 +180,8 @@ SM.catalog = (function () {
     $(".product-card__tags", nodo).innerHTML = p.etiquetas
       .map((t) => `<span class="tag ${SM.productModal.claseEtiqueta(t)}">${escapeHtml(t)}</span>`)
       .join("");
-    $(".product-card__cat", nodo).textContent = cat.nombreCorto || cat.nombre;
+    const sub = SM.store.subcategoria(p.categoria, p.subcategoria);
+    $(".product-card__cat", nodo).textContent = sub ? sub.nombre : cat.nombreCorto || cat.nombre;
 
     const titulo = $(".product-card__title a", nodo);
     titulo.textContent = p.nombre;
@@ -158,10 +194,10 @@ SM.catalog = (function () {
     precioEl.textContent = precio || "Consultar precio";
     precioEl.classList.toggle("price--consultar", !precio);
 
-    const add = $("[data-add]", nodo);
-    add.dataset.add = p.id;
-    add.setAttribute("aria-label", `Agregar ${p.nombre} a mi pedido`);
-    add.classList.toggle("is-added", SM.pedido.cantidadDe(p.id) > 0);
+    const consultar = $("[data-consultar]", nodo);
+    consultar.setAttribute("aria-label", `Consultar por ${SM.contacto.canal} sobre ${p.nombre}`);
+    consultar.title = `Consultar por ${SM.contacto.canal}`;
+    $("use", consultar).setAttribute("href", SM.contacto.tieneWhatsApp ? "#i-whatsapp" : "#i-instagram");
 
     cache.set(p.id, nodo);
     return nodo;
@@ -248,8 +284,26 @@ SM.catalog = (function () {
     const lista = filtrar();
     el.contador.innerHTML = `<strong>${lista.length}</strong> ${lista.length === 1 ? "producto" : "productos"}`;
     el.vacio.hidden = lista.length > 0;
+    if (!lista.length) textoVacio();
     actualizarGrilla(lista, animar && !primerRender && !reducedMotion.matches);
     primerRender = false;
+  }
+
+  function textoVacio() {
+    const proximamente = !estado.busqueda.trim() && estado.categoria !== "todas";
+    if (proximamente) {
+      const cat = SM.store.categoria(estado.categoria);
+      const sub = SM.store.subcategoria(estado.categoria, estado.sub);
+      el.vacioTitulo.textContent = `Muy pronto: ${sub ? sub.nombre : cat.nombre}`;
+      el.vacioTexto.textContent =
+        "Estamos preparando las fotos de esta colección. Escribinos y te contamos qué diseños tenemos disponibles hoy.";
+    } else {
+      el.vacioTitulo.textContent = "No encontramos ese diseño";
+      el.vacioTexto.textContent =
+        "Probá con otra palabra o escribinos: muchas veces tenemos diseños que todavía no están en el catálogo.";
+    }
+    el.vacio.classList.toggle("is-soon", proximamente);
+    $("use", el.vacio).setAttribute("href", proximamente ? "#i-sparkle" : "#i-search");
   }
 
   /* ---------- Eventos ---------- */
@@ -263,12 +317,18 @@ SM.catalog = (function () {
       setCategoria(f.dataset.filtro, { desplazar: !desdeBarra });
     });
 
+    // Subcategorías
+    el.subfiltros.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-sub]");
+      if (!b) return;
+      setCategoria(b.dataset.sub ? `${estado.categoria}/${b.dataset.sub}` : estado.categoria);
+    });
+
     // Tarjetas
     el.grilla.addEventListener("click", (e) => {
-      const add = e.target.closest("[data-add]");
-      if (add) {
-        const card = add.closest(".product-card");
-        SM.pedido.agregar(add.dataset.add, 1, { origen: card && $("img", card) });
+      if (e.target.closest("[data-consultar]")) {
+        const id = e.target.closest(".product-card").dataset.id;
+        SM.contacto.enviar(SM.contacto.mensajes.producto(SM.store.porId.get(id)));
         return;
       }
       const abrir = e.target.closest("[data-open-product]");
@@ -323,10 +383,6 @@ SM.catalog = (function () {
       if (id) setCategoria(id, { desplazar: true });
     });
 
-    // Mantener los "+" sincronizados con el pedido
-    document.addEventListener("sm:pedido", () => {
-      cache.forEach((nodo, id) => $("[data-add]", nodo).classList.toggle("is-added", SM.pedido.cantidadDe(id) > 0));
-    });
   }
 
   function limpiarBusqueda() {
@@ -337,7 +393,7 @@ SM.catalog = (function () {
   }
 
   function coleccionDesdeHash() {
-    const m = location.hash.match(/^#coleccion\/([\w-]+)/);
+    const m = location.hash.match(/^#coleccion\/([\w-]+(?:\/[\w-]+)?)/);
     return m ? m[1] : null;
   }
 
@@ -345,9 +401,12 @@ SM.catalog = (function () {
     el = {
       grilla: $("[data-catalog-grid]"),
       filtros: $("[data-filters]"),
+      subfiltros: $("[data-subfilters]"),
       indicador: $(".filters__indicator"),
       contador: $("[data-count-label]"),
       vacio: $("[data-catalog-empty]"),
+      vacioTitulo: $("[data-empty-title]"),
+      vacioTexto: $("[data-empty-text]"),
       buscador: $("[data-search]"),
       limpiar: $("[data-search-clear]"),
       barra: $("[data-catalog-toolbar]"),
@@ -355,11 +414,16 @@ SM.catalog = (function () {
     };
 
     const inicial = coleccionDesdeHash();
-    if (inicial) estado.categoria = inicial;
+    const r = inicial && SM.store.resolver(inicial);
+    if (r) {
+      estado.categoria = r.categoria;
+      estado.sub = r.sub;
+    }
 
     renderColecciones();
     renderFooter();
     renderFiltros();
+    renderSubfiltros();
     eventos();
     aplicar({ animar: false });
     moverIndicador(false);

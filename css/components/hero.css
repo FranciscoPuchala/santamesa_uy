@@ -229,9 +229,7 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: rgba(251, 247, 243, 0.86);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgba(251, 247, 243, 0.95);
   box-shadow: var(--sh-1);
   color: var(--c-ink-900);
   opacity: 0;
@@ -246,7 +244,9 @@
   inset: 6%;
   width: 88%;
   height: 88%;
-  transform: rotate(var(--seal-rot, 0deg));
+  /* Gira con una animación de CSS: la resuelve la placa de video sin
+     trabajo de JavaScript en cada scroll */
+  animation: seal-spin 48s linear infinite;
 }
 
 .hero__seal-text text {
@@ -272,9 +272,7 @@
   gap: var(--sp-3);
   padding: var(--sp-3) var(--sp-5) var(--sp-3) var(--sp-3);
   border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.93);
   border: 1px solid rgba(255, 255, 255, 0.7);
   box-shadow: var(--sh-2);
   opacity: 0;

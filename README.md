@@ -1,6 +1,6 @@
 # Santa Mesa · Catálogo online
 
-Catálogo web de **Santa Mesa** (servilletas de papel con diseño, accesorios de mesa y souvenirs de Comunión hechos a mano · Uruguay).
+Catálogo web de **Santa Mesa** (servilletas de papel con diseño, accesorios de mesa y souvenirs de Comunión hand made · Uruguay).
 Hecho con HTML, CSS y JavaScript puros: no necesita instalar nada ni compilar.
 
 ## Cómo verlo
@@ -41,7 +41,8 @@ js/
 | Cambiar colores o tipografías | `css/base/tokens.css` |
 | Cambiar textos de las secciones | `index.html` |
 
-**Producto nuevo:** copiar un bloque `{ … }` dentro de `productos`, cambiar `id` (único, sin espacios ni tildes), `nombre`, `categoria` (una de las `id` de `categorias`), `descripcion` e `imagenes`.
+**Producto nuevo:** copiar un bloque `{ … }` dentro de `productos`, cambiar `id` (único, sin espacios ni tildes), `nombre`, `categoria` (una de las `id` de `categorias`), `subcategoria` (opcional: una de las `id` de las subcategorías de esa categoría), `descripcion` e `imagenes`.
+**Categoría sin productos:** se muestra igual, con portada de marca y la etiqueta "Muy pronto" (`portada: null` mientras no haya foto).
 `presentacion: "servilleta"` la muestra como papel apoyado sobre la mesa; `"foto"` la muestra a sangre.
 `precio: null` muestra "Consultar precio"; con un número (ej. `350`) muestra `$ 350`.
 
@@ -49,12 +50,13 @@ js/
 
 ## Links para compartir
 
-- Colección: `…/#coleccion/navidad`, `#coleccion/comunion`, `#coleccion/souvenirs`, `#coleccion/florales`, `#coleccion/accesorios`
+- Colección: `…/#coleccion/diseno`, `#coleccion/comunion`, `#coleccion/ocasiones`, `#coleccion/decoupage`, `#coleccion/kit-decoupage`, `#coleccion/souvenirs`, `#coleccion/accesorios`
+- Subcategoría: `…/#coleccion/ocasiones/navidad`, `#coleccion/souvenirs/velas`, `#coleccion/accesorios/marcadores`…
 - Producto: `…/#producto/<id>` (ej. `#producto/narcisos`)
 
 ## Antes de publicar
 
-1. Cargar el WhatsApp en `js/config.js` (mientras esté vacío, los botones llevan al chat de Instagram y el pedido se copia para pegarlo).
+1. Cargar el WhatsApp en `js/config.js` (mientras esté vacío, los botones llevan al chat de Instagram y el mensaje con el producto se copia para pegarlo).
 2. Confirmar precios, medidas y presentaciones de los productos (los actuales son de ejemplo y están marcados "a confirmar").
 3. Cuando el sitio tenga su dirección definitiva, cambiar en `index.html` la etiqueta `og:image` por la URL completa
    (ej. `https://…/assets/img/marca/og-portada.jpg`) para que WhatsApp muestre la vista previa al compartir el link.

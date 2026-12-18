@@ -70,23 +70,6 @@ SM.dom = (function () {
 
   const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
 
-  const storage = {
-    get(clave, porDefecto) {
-      try {
-        const v = localStorage.getItem(clave);
-        return v ? JSON.parse(v) : porDefecto;
-      } catch (e) {
-        return porDefecto;
-      }
-    },
-    set(clave, valor) {
-      try {
-        localStorage.setItem(clave, JSON.stringify(valor));
-      } catch (e) {
-        /* modo privado o sin espacio: se ignora */
-      }
-    },
-  };
 
   /* ---------- Bloqueo de scroll (contador para capas superpuestas) ---------- */
   let bloqueos = 0;
@@ -151,7 +134,6 @@ SM.dom = (function () {
     formatearPrecio,
     formatearNumero,
     plural,
-    storage,
     bloquearScroll,
     desbloquearScroll,
     abrirDialogo,

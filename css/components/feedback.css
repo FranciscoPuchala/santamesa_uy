@@ -1,9 +1,9 @@
 /* =========================================================
-   Feedback flotante: toasts, botón de pedido móvil, volver arriba
+   Feedback flotante: toasts y volver arriba
    ========================================================= */
 
 /* La región es un "popover": así queda en la capa superior,
-   por encima incluso de la ficha de producto y del panel de pedido */
+   por encima incluso de la ficha de producto */
 .toast-region {
   position: fixed;
   inset: auto auto calc(var(--sp-5) + env(safe-area-inset-bottom)) 50%;
@@ -77,65 +77,10 @@
   background: rgba(255, 255, 255, 0.08);
 }
 
-/* Botón flotante "Mi pedido" (móvil) */
-.pedido-fab {
-  position: fixed;
-  left: 50%;
-  bottom: calc(var(--sp-4) + env(safe-area-inset-bottom));
-  z-index: var(--z-fab);
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-3);
-  min-height: 52px;
-  padding: 0 var(--sp-5) 0 var(--sp-4);
-  border-radius: var(--r-pill);
-  background: var(--c-sage-800);
-  color: var(--c-paper);
-  box-shadow: 0 18px 36px -16px rgba(34, 54, 45, 0.8);
-  font-size: var(--fs-sm);
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  white-space: nowrap;
-  translate: -50% 0;
-  transition:
-    transform 520ms var(--ease-spring),
-    opacity var(--dur-3) var(--ease-out);
-}
-
-.pedido-fab.is-hidden,
-.mobile-menu.is-open ~ .pedido-fab {
-  transform: translateY(140%);
-  opacity: 0;
-  pointer-events: none;
-}
-
 /* Con el menú móvil abierto no se muestran los botones flotantes */
 .mobile-menu.is-open ~ .to-top {
   opacity: 0;
   pointer-events: none;
-}
-
-.pedido-fab .icon {
-  width: 20px;
-  height: 20px;
-}
-
-.pedido-fab__count {
-  min-width: 24px;
-  height: 24px;
-  padding-inline: 6px;
-  display: grid;
-  place-items: center;
-  border-radius: var(--r-pill);
-  background: var(--c-caramel-500);
-  font-size: var(--fs-xs);
-  font-variant-numeric: tabular-nums;
-}
-
-@media (min-width: 960px) {
-  .pedido-fab {
-    display: none;
-  }
 }
 
 /* Volver arriba con anillo de progreso */

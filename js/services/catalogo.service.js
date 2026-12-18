@@ -30,11 +30,12 @@ SM.store = {
 
   cargar(categorias, productos) {
     const normalizar = SM.dom.normalizar;
-    this.categorias = categorias;
-    this._categorias = new Map(categorias.map((c) => [c.id, c]));
+    this.categorias = categorias.map((c) => ({ subcategorias: [], ...c }));
+    this._categorias = new Map(this.categorias.map((c) => [c.id, c]));
 
     this.productos = productos.map((p) => {
       const categoria = this._categorias.get(p.categoria);
+      const sub = this.subcategoria(p.categoria, p.subcategoria);
       const producto = {
         etiquetas: [],
         detalles: [],
@@ -42,7 +43,7 @@ SM.store = {
         ...p,
       };
       producto._busqueda = normalizar(
-        [p.nombre, p.tipo, p.descripcion, categoria && categoria.nombre, ...(p.etiquetas || [])].join(" ")
+        [p.nombre, p.tipo, p.descripcion, categoria && categoria.nombre, sub && sub.nombre, ...(p.etiquetas || [])].join(" ")
       );
       return producto;
     });
@@ -51,10 +52,36 @@ SM.store = {
   },
 
   categoria(id) {
-    return this._categorias.get(id) || { id, nombre: id, nombreCorto: id };
+    return this._categorias.get(id) || { id, nombre: id, nombreCorto: id, subcategorias: [] };
   },
 
-  contar(idCategoria) {
-    return this.productos.filter((p) => p.categoria === idCategoria).length;
+  subcategoria(idCategoria, idSub) {
+    if (!idSub) return null;
+    const c = this._categorias.get(idCategoria);
+    return (c && c.subcategorias.find((s) => s.id === idSub)) || null;
+  },
+
+  /* Cuántos productos hay en una categoría (y opcionalmente en una subcategoría) */
+  contar(idCategoria, idSub) {
+    return this.productos.filter((p) => p.categoria === idCategoria && (!idSub || p.subcategoria === idSub)).length;
+  },
+
+  /* Rótulo corto para tarjetas, pedido y mensajes: "Ocasiones · Navidad" */
+  rotulo(p) {
+    const c = this.categoria(p.categoria);
+    const sub = this.subcategoria(p.categoria, p.subcategoria);
+    return sub ? `${c.nombreCorto || c.nombre} · ${sub.nombre}` : c.nombre;
+  },
+
+  /* Acepta "ocasiones", "ocasiones/navidad" y también "navidad" (busca la subcategoría) */
+  resolver(ruta) {
+    const [a, b] = String(ruta || "").split("/");
+    if (this._categorias.has(a)) {
+      return { categoria: a, sub: this.subcategoria(a, b) ? b : null };
+    }
+    for (const c of this.categorias) {
+      if (c.subcategorias.some((s) => s.id === a)) return { categoria: c.id, sub: a };
+    }
+    return null;
   },
 };
