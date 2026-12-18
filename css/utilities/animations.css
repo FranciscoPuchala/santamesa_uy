@@ -1,0 +1,258 @@
+/* =========================================================
+   Animaciones: revelado al hacer scroll, keyframes y
+   respeto por "reducir movimiento"
+   ========================================================= */
+
+/* ---------- Revelado al entrar en pantalla ---------- */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0);
+  transition:
+    opacity 900ms var(--ease-out),
+    transform 1100ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms + var(--d, 0ms));
+}
+
+.js [data-reveal="fade"] {
+  transform: none;
+}
+
+.js [data-reveal="scale"] {
+  transform: scale(0.94);
+}
+
+.js [data-reveal="left"] {
+  transform: translate3d(-40px, 0, 0);
+}
+
+.js [data-reveal="right"] {
+  transform: translate3d(40px, 0, 0);
+}
+
+/* La máscara se aplica al contenido (no al elemento observado):
+   Chrome no detecta en pantalla a un elemento recortado al 100% por su propio clip-path */
+.js [data-reveal="mask"] {
+  opacity: 1;
+  transform: none;
+}
+
+.js [data-reveal="mask"] > * {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1300ms var(--ease-in-out);
+  transition-delay: calc(var(--i, 0) * 90ms + var(--d, 0ms));
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.js [data-reveal="mask"].is-visible > * {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Títulos que se revelan palabra por palabra */
+.split-w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.split-w > span {
+  display: inline-block;
+  transform: translate3d(0, 110%, 0);
+  transition: transform 1000ms var(--ease-out);
+  transition-delay: calc(var(--wi, 0) * 45ms);
+}
+
+.is-visible .split-w > span,
+.split-w.is-visible > span {
+  transform: none;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes leaf-grow {
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes letter-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+}
+
+@keyframes crossfade {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+
+  100% {
+    transform: translateY(260%);
+  }
+}
+
+@keyframes badge-bump {
+  0% {
+    transform: scale(1);
+  }
+
+  40% {
+    transform: scale(1.45);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -150% 0;
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.96);
+  }
+}
+
+@keyframes modal-out {
+  to {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.98);
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translate3d(0, 100%, 0);
+  }
+}
+
+@keyframes sheet-out {
+  to {
+    transform: translate3d(0, 100%, 0);
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+@keyframes drawer-out {
+  to {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.96);
+  }
+}
+
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.98);
+  }
+}
+
+@keyframes fly-to-bag {
+  to {
+    opacity: 0.2;
+    transform: translate3d(var(--fx), var(--fy), 0) scale(0.15);
+  }
+}
+
+/* Miniatura que "vuela" hasta el ícono del pedido */
+.fly-thumb {
+  position: fixed;
+  z-index: var(--z-toast);
+  border-radius: var(--r-sm);
+  object-fit: cover;
+  box-shadow: var(--sh-3);
+  pointer-events: none;
+  animation: fly-to-bag 760ms var(--ease-in-out) forwards;
+}
+
+/* ---------- Reducir movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .js [data-reveal],
+  .js [data-reveal="mask"] > *,
+  .split-w > span {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+
+  .marquee__track {
+    animation: none;
+  }
+}

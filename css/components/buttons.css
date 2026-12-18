@@ -1,0 +1,152 @@
+/* =========================================================
+   Botones
+   ========================================================= */
+
+.btn {
+  --mx: 0px;
+  --my: 0px;
+  --press: 1;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  min-height: 52px;
+  padding: 0 var(--sp-6);
+  border-radius: var(--r-pill);
+  border: 1px solid transparent;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: pointer;
+  transform: translate(var(--mx), var(--my)) scale(var(--press));
+  transition:
+    color var(--dur-3) var(--ease-out),
+    border-color var(--dur-3) var(--ease-out),
+    background-color var(--dur-3) var(--ease-out),
+    box-shadow var(--dur-3) var(--ease-out),
+    transform var(--dur-3) var(--ease-out);
+}
+
+/* Barrido de color al pasar el mouse */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--btn-sweep, var(--c-caramel-600));
+  transform: translateY(102%);
+  transition: transform 520ms var(--ease-out);
+}
+
+.btn .icon {
+  width: 18px;
+  height: 18px;
+  transition: transform var(--dur-3) var(--ease-out);
+}
+
+.btn:active {
+  --press: 0.97;
+}
+
+@media (hover: hover) {
+  .btn:hover::before {
+    transform: translateY(0);
+  }
+
+  .btn:hover .icon--arrow {
+    transform: translateX(4px);
+  }
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: 0 12px 24px -14px rgba(47, 74, 62, 0.7);
+}
+
+.btn--accent {
+  --btn-sweep: var(--c-sage-800);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  box-shadow: 0 12px 24px -14px rgba(153, 92, 48, 0.7);
+}
+
+.btn--ghost {
+  --btn-sweep: var(--c-ink-900);
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+  background: transparent;
+}
+
+@media (hover: hover) {
+  .btn--ghost:hover {
+    color: var(--c-paper);
+    border-color: var(--c-ink-900);
+  }
+}
+
+.btn--light {
+  --btn-sweep: var(--c-gold-400);
+  background: var(--c-paper);
+  color: var(--c-sage-900);
+}
+
+.btn--outline-light {
+  --btn-sweep: var(--c-paper);
+  border-color: rgba(251, 247, 243, 0.4);
+  color: var(--c-paper);
+}
+
+@media (hover: hover) {
+  .btn--outline-light:hover {
+    color: var(--c-sage-900);
+  }
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn--sm {
+  min-height: 44px;
+  padding: 0 var(--sp-5);
+  font-size: var(--fs-sm);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* Enlace con subrayado animado */
+.link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--color-text);
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 10px) / 100% 1px no-repeat;
+  transition: background-size var(--dur-3) var(--ease-out), color var(--dur-2) var(--ease-out);
+}
+
+.link-underline:hover {
+  background-size: 0% 1px;
+  background-position: 100% calc(100% - 10px);
+  color: var(--color-accent);
+}
+
+.link-underline .icon {
+  width: 16px;
+  height: 16px;
+}

@@ -1,0 +1,17 @@
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Dependencias y builds (por si se agregan en el futuro)
+node_modules/
+dist/
+
+# Variables de entorno y credenciales (panel de administración)
+.env
+.env.*

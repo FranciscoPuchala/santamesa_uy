@@ -1,0 +1,125 @@
+/* =========================================================
+   Preloader: el logo se dibuja trazo a trazo
+   ========================================================= */
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-preloader);
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(60% 50% at 50% 45%, var(--c-blush-50) 0%, transparent 70%),
+    var(--c-blush-200);
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1100ms var(--ease-in-out) 250ms;
+}
+
+/* Sin JS o en visitas repetidas en la misma sesión: no se muestra */
+html:not(.js) .preloader,
+html.skip-intro .preloader {
+  display: none;
+}
+
+.preloader.is-done {
+  clip-path: inset(0 0 100% 0);
+  pointer-events: none;
+}
+
+.preloader__inner {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-4);
+  color: var(--c-ink-900);
+  transition:
+    opacity 500ms var(--ease-out),
+    transform 700ms var(--ease-out);
+}
+
+.preloader.is-done .preloader__inner {
+  opacity: 0;
+  transform: translateY(-40px);
+}
+
+.preloader__mark {
+  width: clamp(92px, 22vw, 120px);
+  height: auto;
+  overflow: visible;
+}
+
+.preloader__mark .draw {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1300ms var(--ease-in-out) forwards;
+}
+
+.preloader__mark .draw--2 {
+  animation-delay: 160ms;
+}
+
+.preloader__mark .draw--3 {
+  animation-delay: 320ms;
+}
+
+.preloader__mark .draw--stem {
+  stroke-linecap: round;
+  animation-duration: 800ms;
+  animation-delay: 700ms;
+}
+
+.preloader__mark .leaf {
+  fill: currentColor;
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+  transform: scale(0);
+  animation: leaf-grow 520ms var(--ease-spring) forwards;
+  animation-delay: calc(1000ms + var(--i, 0) * 90ms);
+}
+
+/* Escalonado de hojas y letras (sin estilos en el HTML) */
+.preloader__mark g:nth-of-type(2) .leaf { --i: 1; }
+.preloader__mark g:nth-of-type(3) .leaf { --i: 2; }
+.preloader__mark g:nth-of-type(4) .leaf { --i: 3; }
+.preloader__mark g:nth-of-type(5) .leaf { --i: 4; }
+.preloader__mark g:nth-of-type(6) .leaf { --i: 5; }
+.preloader__mark g:nth-of-type(7) .leaf { --i: 6; }
+.preloader__mark g:nth-of-type(8) .leaf { --i: 7; }
+.preloader__mark g:nth-of-type(9) .leaf { --i: 8; }
+
+.preloader__word span:nth-child(2) { --i: 1; }
+.preloader__word span:nth-child(3) { --i: 2; }
+.preloader__word span:nth-child(4) { --i: 3; }
+.preloader__word span:nth-child(5) { --i: 4; }
+.preloader__word span:nth-child(6) { --i: 5; }
+.preloader__word span:nth-child(7) { --i: 6; }
+.preloader__word span:nth-child(8) { --i: 7; }
+.preloader__word span:nth-child(9) { --i: 8; }
+
+.preloader__word {
+  display: flex;
+  gap: 0.02em;
+  font-family: var(--font-brand);
+  font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2rem);
+  letter-spacing: var(--tracking-brand);
+  text-transform: uppercase;
+}
+
+.preloader__word span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: letter-in 700ms var(--ease-out) forwards;
+  animation-delay: calc(900ms + var(--i, 0) * 55ms);
+}
+
+.preloader__tag {
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--c-ink-500);
+  opacity: 0;
+  animation: fade-in 700ms var(--ease-out) 1600ms forwards;
+}

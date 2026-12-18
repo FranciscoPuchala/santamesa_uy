@@ -1,0 +1,209 @@
+/* =========================================================
+   Feedback flotante: toasts, botón de pedido móvil, volver arriba
+   ========================================================= */
+
+/* La región es un "popover": así queda en la capa superior,
+   por encima incluso de la ficha de producto y del panel de pedido */
+.toast-region {
+  position: fixed;
+  inset: auto auto calc(var(--sp-5) + env(safe-area-inset-bottom)) 50%;
+  z-index: var(--z-toast);
+  display: grid;
+  gap: var(--sp-2);
+  width: min(420px, calc(100% - 32px));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4);
+  border-radius: var(--r-md);
+  background: var(--c-ink-900);
+  color: var(--c-paper);
+  box-shadow: var(--sh-3);
+  font-size: var(--fs-sm);
+  pointer-events: auto;
+  animation: toast-in 520ms var(--ease-spring);
+}
+
+.toast.is-leaving {
+  animation: toast-out 240ms var(--ease-in) forwards;
+}
+
+.toast__icon {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(211, 183, 127, 0.18);
+  color: var(--c-gold-400);
+}
+
+.toast__icon .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.toast__text {
+  flex: 1;
+  line-height: 1.4;
+}
+
+.toast__action {
+  flex: none;
+  min-height: 40px;
+  padding: 0 var(--sp-3);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-gold-400);
+  transition: background-color var(--dur-2) var(--ease-out);
+}
+
+.toast__action:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Botón flotante "Mi pedido" (móvil) */
+.pedido-fab {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--sp-4) + env(safe-area-inset-bottom));
+  z-index: var(--z-fab);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: 52px;
+  padding: 0 var(--sp-5) 0 var(--sp-4);
+  border-radius: var(--r-pill);
+  background: var(--c-sage-800);
+  color: var(--c-paper);
+  box-shadow: 0 18px 36px -16px rgba(34, 54, 45, 0.8);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  translate: -50% 0;
+  transition:
+    transform 520ms var(--ease-spring),
+    opacity var(--dur-3) var(--ease-out);
+}
+
+.pedido-fab.is-hidden,
+.mobile-menu.is-open ~ .pedido-fab {
+  transform: translateY(140%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Con el menú móvil abierto no se muestran los botones flotantes */
+.mobile-menu.is-open ~ .to-top {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pedido-fab .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.pedido-fab__count {
+  min-width: 24px;
+  height: 24px;
+  padding-inline: 6px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-pill);
+  background: var(--c-caramel-500);
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 960px) {
+  .pedido-fab {
+    display: none;
+  }
+}
+
+/* Volver arriba con anillo de progreso */
+.to-top {
+  position: fixed;
+  right: var(--sp-4);
+  bottom: calc(var(--sp-4) + env(safe-area-inset-bottom));
+  z-index: var(--z-fab);
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(251, 247, 243, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--sh-2);
+  color: var(--color-text);
+  opacity: 0;
+  transform: translateY(20px) scale(0.8);
+  pointer-events: none;
+  transition:
+    opacity var(--dur-3) var(--ease-out),
+    transform var(--dur-3) var(--ease-out);
+}
+
+.to-top.is-visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.to-top svg.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.to-top .ring circle {
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.to-top .ring__track {
+  stroke: var(--color-border);
+}
+
+.to-top .ring__bar {
+  stroke: var(--color-accent);
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--progress, 0));
+}
+
+.to-top .icon {
+  width: 18px;
+  height: 18px;
+  transition: transform var(--dur-3) var(--ease-out);
+}
+
+.to-top:hover .icon {
+  transform: translateY(-3px);
+}
+
+@media (min-width: 960px) {
+  .to-top {
+    right: var(--sp-6);
+    bottom: var(--sp-6);
+  }
+}

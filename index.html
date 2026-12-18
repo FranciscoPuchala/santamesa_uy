@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Santa Mesa · Catálogo de servilletas y accesorios de mesa</title>
+  <meta name="description" content="Servilletas de papel con diseño, accesorios de mesa y souvenirs de Comunión hand made. Reuniones, Comunión y Navidad. Envíos a todo Uruguay.">
+  <meta name="theme-color" content="#fbf7f3">
+
+  <!-- Vista previa al compartir el link (WhatsApp, Instagram, Facebook).
+       Al publicar el sitio, reemplazar las rutas por la URL completa (ver README). -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_UY">
+  <meta property="og:site_name" content="Santa Mesa">
+  <meta property="og:title" content="Santa Mesa · Catálogo 2026">
+  <meta property="og:description" content="Servilletas y accesorios con diseño para Reuniones & Comunión. Souvenirs hand made. Envíos a todo Uruguay.">
+  <meta property="og:image" content="assets/img/marca/og-portada.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Marcellus&display=swap">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/base/tokens.css">
+  <link rel="stylesheet" href="css/base/reset.css">
+  <link rel="stylesheet" href="css/base/typography.css">
+  <link rel="stylesheet" href="css/layout/layout.css">
+  <link rel="stylesheet" href="css/layout/header.css">
+  <link rel="stylesheet" href="css/layout/footer.css">
+  <link rel="stylesheet" href="css/components/buttons.css">
+  <link rel="stylesheet" href="css/components/preloader.css">
+  <link rel="stylesheet" href="css/components/hero.css">
+  <link rel="stylesheet" href="css/components/marquee.css">
+  <link rel="stylesheet" href="css/components/collections.css">
+  <link rel="stylesheet" href="css/components/catalog.css">
+  <link rel="stylesheet" href="css/components/product-card.css">
+  <link rel="stylesheet" href="css/components/sections.css">
+  <link rel="stylesheet" href="css/components/dialogs.css">
+  <link rel="stylesheet" href="css/components/feedback.css">
+  <link rel="stylesheet" href="css/utilities/animations.css">
+
+  <link rel="preload" as="image" href="assets/img/productos/accesorio-marcadores-de-copa.webp" fetchpriority="high">
+
+  <!-- Arranque mínimo (marca que hay JS y si ya se vio la intro) -->
+  <script src="js/boot.js"></script>
+
+  <!-- Scripts (se ejecutan en orden, después de leer el HTML) -->
+  <script defer src="js/config.js"></script>
+  <script defer src="js/data/catalogo.js"></script>
+  <script defer src="js/services/catalogo.service.js"></script>
+  <script defer src="js/utils/dom.js"></script>
+  <script defer src="js/modules/contacto.js"></script>
+  <script defer src="js/modules/toast.js"></script>
+  <script defer src="js/modules/preloader.js"></script>
+  <script defer src="js/modules/header.js"></script>
+  <script defer src="js/modules/reveal.js"></script>
+  <script defer src="js/modules/motion.js"></script>
+  <script defer src="js/modules/pedido.js"></script>
+  <script defer src="js/modules/product-modal.js"></script>
+  <script defer src="js/modules/catalog.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#catalogo">Saltar al catálogo</a>
+
+  <!-- ============ Íconos SVG ============ -->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="logo-mark" viewBox="0 0 100 100">
+      <g fill="none" stroke="currentColor" stroke-width="1.3">
+        <path d="M50 6.4 88 44.4 50 82.4 12 44.4Z" />
+        <path d="M50 12 88 50 50 88 12 50Z" />
+        <path d="M50 17.6 88 55.6 50 93.6 12 55.6Z" />
+        <path d="M50.5 72C50.2 60 50 45 50.6 30" stroke-linecap="round" />
+      </g>
+      <g fill="currentColor">
+        <path d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" transform="translate(50.35 64) rotate(-125)" />
+        <path d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" transform="translate(50.3 60) rotate(-55)" />
+        <path d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" transform="translate(50.2 55) rotate(-122) scale(1.05)" />
+        <path d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" transform="translate(50.15 51) rotate(-58) scale(1.05)" />
+        <path d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" transform="translate(50.1 46) rotate(-120)" />
+        <path d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" transform="translate(50.15 42) rotate(-60) scale(.95)" />
+        <path d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" transform="translate(50.3 37.5) rotate(-115) scale(.85)" />
+        <path d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" transform="translate(50.45 34) rotate(-65) scale(.8)" />
+        <path d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" transform="translate(50.6 30.5) rotate(-88) scale(.7)" />
+      </g>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8h13l-1 12.5h-11L5.5 8Z" /><path d="M9 8V7a3 3 0 0 1 6 0v1" /></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" /></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5" /><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" /></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" /></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7" /><circle cx="7" cy="17.5" r="1.8" /><circle cx="17" cy="17.5" r="1.8" /></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" /></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z" /></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13" /><path d="M12 8S10.5 3 8 4s0 4 4 4Zm0 0s1.5-5 4-4 0 4-4 4Z" /></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3.5 21l1.4-5A8.5 8.5 0 1 1 21 12Z" /></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /><path d="M17.4 6.6h.01" stroke-width="2.4" /></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.69.25-1.29.18-1.41-.08-.12-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41Z" /></symbol>
+  </svg>
+
+  <!-- ============ Preloader ============ -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <svg class="preloader__mark" viewBox="0 0 100 100">
+        <path class="draw" pathLength="1" d="M50 6.4 88 44.4 50 82.4 12 44.4Z" />
+        <path class="draw draw--2" pathLength="1" d="M50 12 88 50 50 88 12 50Z" />
+        <path class="draw draw--3" pathLength="1" d="M50 17.6 88 55.6 50 93.6 12 55.6Z" />
+        <path class="draw draw--stem" pathLength="1" d="M50.5 72C50.2 60 50 45 50.6 30" />
+        <g transform="translate(50.35 64) rotate(-125)"><path class="leaf" d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" /></g>
+        <g transform="translate(50.3 60) rotate(-55)"><path class="leaf" d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" /></g>
+        <g transform="translate(50.2 55) rotate(-122) scale(1.05)"><path class="leaf" d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" /></g>
+        <g transform="translate(50.15 51) rotate(-58) scale(1.05)"><path class="leaf" d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" /></g>
+        <g transform="translate(50.1 46) rotate(-120)"><path class="leaf" d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" /></g>
+        <g transform="translate(50.15 42) rotate(-60) scale(.95)"><path class="leaf" d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" /></g>
+        <g transform="translate(50.3 37.5) rotate(-115) scale(.85)"><path class="leaf" d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" /></g>
+        <g transform="translate(50.45 34) rotate(-65) scale(.8)"><path class="leaf" d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" /></g>
+        <g transform="translate(50.6 30.5) rotate(-88) scale(.7)"><path class="leaf" d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" /></g>
+      </svg>
+      <p class="preloader__word">
+        <span>S</span><span>a</span><span>n</span><span>t</span><span>a</span>&nbsp;<span>M</span><span>e</span><span>s</span><span>a</span>
+      </p>
+      <p class="preloader__tag">Paper Napkins · Uruguay</p>
+    </div>
+  </div>
+
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header" id="header">
+    <div class="container site-header__inner">
+      <a href="#inicio" class="brand" aria-label="Santa Mesa, ir al inicio">
+        <svg class="brand__mark" aria-hidden="true"><use href="#logo-mark" /></svg>
+        <span class="brand__word">Santa Mesa</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Principal">
+        <ul>
+          <li><a href="#colecciones" data-nav>Colecciones</a></li>
+          <li><a href="#catalogo" data-nav>Catálogo</a></li>
+          <li><a href="#historia" data-nav>Nuestra historia</a></li>
+          <li><a href="#como-comprar" data-nav>Cómo comprar</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="icon-btn" href="https://www.instagram.com/santamesa_servilletas.uy/" target="_blank" rel="noopener" aria-label="Instagram de Santa Mesa (se abre en otra pestaña)">
+          <svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg>
+        </a>
+        <button class="icon-btn" type="button" data-open-pedido aria-label="Abrir mi pedido">
+          <svg class="icon" aria-hidden="true"><use href="#i-bag" /></svg>
+          <span class="badge" data-pedido-count hidden>0</span>
+        </button>
+        <button class="icon-btn menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="burger" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ Menú móvil ============ -->
+  <div class="mobile-menu" id="mobile-menu" aria-label="Menú">
+    <nav class="mobile-menu__list" aria-label="Menú móvil">
+      <a href="#colecciones" data-i="0"><small>01</small>Colecciones</a>
+      <a href="#catalogo" data-i="1"><small>02</small>Catálogo</a>
+      <a href="#historia" data-i="2"><small>03</small>Nuestra historia</a>
+      <a href="#como-comprar" data-i="3"><small>04</small>Cómo comprar</a>
+      <a href="#inspiracion" data-i="4"><small>05</small>Inspiración</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <p>Servilletas y accesorios con diseño para Reuniones &amp; Comunión. Envíos a todo Uruguay.</p>
+      <div class="mobile-menu__social">
+        <a class="btn btn--primary btn--sm" href="https://www.instagram.com/santamesa_servilletas.uy/" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg> Instagram
+        </a>
+        <a class="btn btn--ghost btn--sm" href="#" data-contacto="general" data-solo-whatsapp>
+          <svg class="icon" aria-hidden="true" data-canal-icon><use href="#i-whatsapp" /></svg> <span data-canal-nombre>WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ============ Hero ============ -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero__diamond" data-parallax="-0.12" aria-hidden="true"></div>
+
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="eyebrow hero-fade" data-delay="200">Paper Napkins · Hecho con amor en Uruguay</p>
+          <h1 class="hero__title" id="hero-title">
+            <span class="line"><span data-i="0">La servilleta de papel</span></span>
+            <span class="line"><span data-i="1">también puede</span></span>
+            <span class="line"><span data-i="2"><em>vestirse de gala</em></span></span>
+          </h1>
+          <p class="hero__lead hero-fade" data-delay="650">
+            Servilletas y accesorios con diseño para Reuniones &amp; Comunión, souvenirs hechos a mano y todos los detalles para que tu mesa se luzca.
+          </p>
+          <div class="hero__ctas hero-fade" data-delay="800">
+            <a href="#catalogo" class="btn btn--primary" data-magnetic>
+              Ver catálogo <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+            </a>
+            <a href="#" class="btn btn--ghost" data-contacto="general" data-magnetic>
+              <svg class="icon" aria-hidden="true" data-canal-icon><use href="#i-whatsapp" /></svg>
+              <span>Consultar por <span data-canal-nombre>WhatsApp</span></span>
+            </a>
+          </div>
+          <ul class="hero__trust hero-fade" data-delay="950">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-truck" /></svg>Envíos a todo Uruguay</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-heart" /></svg>Souvenirs hand made</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-sparkle" /></svg>Venta por unidad</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual" data-hero-visual>
+          <figure class="hero__arch" data-depth="0.5">
+            <img src="assets/img/productos/accesorio-marcadores-de-copa.webp" width="640" height="640"
+              alt="Tres copas de vino blanco brindando, cada una con un marcador de cuentas de color" fetchpriority="high">
+          </figure>
+          <figure class="hero__napkin" data-depth="1.1">
+            <img src="assets/img/productos/navidad-angel-del-abeto.webp" width="640" height="640"
+              alt="Servilleta navideña con un ángel decorando el árbol, en tonos salvia y dorado">
+          </figure>
+          <figure class="hero__round" data-depth="0.8">
+            <img src="assets/img/productos/souvenir-vela-medalla.webp" width="605" height="640"
+              alt="Souvenir de Comunión: vela en vaso con medalla hecha a mano">
+          </figure>
+          <div class="hero__seal" aria-hidden="true">
+            <svg class="hero__seal-text" viewBox="0 0 100 100">
+              <defs><path id="seal-circle" d="M50 50m-40 0a40 40 0 1 1 80 0a40 40 0 1 1-80 0" /></defs>
+              <text><textPath href="#seal-circle" textLength="246" lengthAdjust="spacing">SANTA MESA · PAPER NAPKINS · </textPath></text>
+            </svg>
+            <svg class="hero__seal-mark"><use href="#logo-mark" /></svg>
+          </div>
+          <div class="hero__chip" data-depth="1.4">
+            <span class="hero__chip-avatar" aria-hidden="true"><svg class="icon"><use href="#i-instagram" /></svg></span>
+            <span>
+              <strong data-count="9300" data-prefix="+">+9.300</strong>
+              <span>personas siguen<br>nuestras mesas</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <a class="hero__scroll" href="#colecciones" aria-label="Bajar a las colecciones"><span></span></a>
+    </section>
+
+    <!-- ============ Cinta ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span class="marquee__item">Reuniones</span><span class="marquee__sep"></span>
+          <span class="marquee__item">Primera Comunión</span><span class="marquee__sep"></span>
+          <span class="marquee__item">Navidad 2026</span><span class="marquee__sep"></span>
+          <span class="marquee__item">Souvenirs hand made</span><span class="marquee__sep"></span>
+          <span class="marquee__item">Deco de mesa</span><span class="marquee__sep"></span>
+          <span class="marquee__item">Venta por unidad</span><span class="marquee__sep"></span>
+          <span class="marquee__item">Envíos a todo Uruguay</span><span class="marquee__sep"></span>
+        </div>
+        <div class="marquee__group">
+          <span class="marquee__item">Reuniones</span><span class="marquee__sep"></span>
+          <span class="marquee__item">Primera Comunión</span><span class="marquee__sep"></span>
+          <span class="marquee__item">Navidad 2026</span><span class="marquee__sep"></span>
+          <span class="marquee__item">Souvenirs hand made</span><span class="marquee__sep"></span>
+          <span class="marquee__item">Deco de mesa</span><span class="marquee__sep"></span>
+          <span class="marquee__item">Venta por unidad</span><span class="marquee__sep"></span>
+          <span class="marquee__item">Envíos a todo Uruguay</span><span class="marquee__sep"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ Colecciones ============ -->
+    <section class="section" id="colecciones" aria-labelledby="colecciones-title">
+      <div class="container">
+        <header class="section-head section-head--split">
+          <div>
+            <p class="eyebrow" data-reveal>Colecciones</p>
+            <h2 class="section-title" id="colecciones-title" data-split>Una mesa para cada <em>momento</em></h2>
+          </div>
+          <p class="section-lead" data-reveal data-delay="200">
+            Desde una cena entre amigas hasta la Primera Comunión: elegí la colección y descubrí los diseños pensados para cada ocasión.
+          </p>
+        </header>
+
+        <div class="collections__grid" data-collections>
+          <!-- Se completa desde js/modules/catalog.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Catálogo ============ -->
+    <section class="section section--cream" id="catalogo" aria-labelledby="catalogo-title">
+      <div class="container">
+        <header class="section-head section-head--center">
+          <p class="eyebrow" data-reveal>Catálogo 2026</p>
+          <h2 class="section-title" id="catalogo-title" data-split>Elegí, combiná y <em>armá tu pedido</em></h2>
+          <p class="section-lead" data-reveal data-delay="200">
+            Tocá cualquier producto para verlo en detalle. Sumalo a tu pedido y envialo con un clic: te respondemos con precio y disponibilidad.
+          </p>
+        </header>
+
+        <div class="catalog__sentinel" aria-hidden="true"></div>
+        <div class="catalog__toolbar" data-catalog-toolbar>
+          <div class="filters" role="group" aria-label="Filtrar por colección">
+            <div class="filters__track" data-filters>
+              <span class="filters__indicator" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="catalog__tools">
+            <label class="search">
+              <span class="sr-only">Buscar en el catálogo</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+              <input type="search" placeholder="Buscar: flores, ángel, comunión…" autocomplete="off" data-search>
+              <button type="button" class="search__clear" aria-label="Borrar búsqueda" data-search-clear hidden>
+                <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+              </button>
+            </label>
+            <p class="catalog__count" aria-live="polite" data-count-label></p>
+          </div>
+        </div>
+
+        <div class="catalog__grid" data-catalog-grid>
+          <!-- Esqueletos de carga (se reemplazan al cargar los productos) -->
+          <div class="skeleton-card" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="skeleton-card" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="skeleton-card" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="skeleton-card" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+
+        <div class="catalog__empty" data-catalog-empty hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+          <h3>No encontramos ese diseño</h3>
+          <p>Probá con otra palabra o escribinos: muchas veces tenemos diseños que todavía no están en el catálogo.</p>
+          <button type="button" class="btn btn--ghost btn--sm" data-reset-filters>Ver todo el catálogo</button>
+        </div>
+
+        <p class="catalog__note" data-reveal>
+          <span>¿Buscás un diseño o color en especial?</span>
+          <a href="#" class="link-underline" data-contacto="general">
+            <span>Escribinos por <span data-canal-nombre>WhatsApp</span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ Nuestra historia ============ -->
+    <section class="section section--blush" id="historia" aria-labelledby="historia-title">
+      <div class="container story__grid">
+        <div class="story__visual">
+          <figure class="story__img-main" data-reveal="mask">
+            <img src="assets/img/galeria/historia-todo-comenzo.webp" width="640" height="640" loading="lazy" decoding="async"
+              alt="Servilleta de Comunión con pez y eucalipto en su servilletero, con la frase: Todo comenzó buscando una servilleta">
+          </figure>
+          <figure class="story__img-float" data-reveal="right" data-delay="250" data-parallax="-0.06">
+            <img src="assets/img/galeria/historia-2000-anios.webp" width="512" height="640" loading="lazy" decoding="async"
+              alt="Collage de banquetes antiguos: las servilletas tienen más de 2000 años de historia">
+          </figure>
+          <p class="story__badge" data-reveal="scale" data-delay="450">Hecho<br>con amor</p>
+        </div>
+
+        <div class="story__content">
+          <p class="eyebrow" data-reveal>Nuestra historia</p>
+          <h2 class="section-title" id="historia-title" data-split>Todo comenzó buscando <em>una servilleta…</em></h2>
+          <p class="story__text" data-reveal>
+            Esa que combinara con el mantel, con las flores y con la ocasión. De esa búsqueda nació Santa Mesa: una selección cuidada de servilletas de papel con diseño, accesorios de mesa y souvenirs hechos a mano, para que cada encuentro se vista de gala.
+          </p>
+          <blockquote class="story__quote" data-reveal>
+            ¿Sabías que las servilletas tienen más de 2000 años de historia? De los banquetes de la Antigua Roma a nuestras mesas de hoy.
+          </blockquote>
+          <div class="stats" data-reveal>
+            <div class="stat">
+              <span class="stat__num" data-count="9300" data-prefix="+">+9.300</span>
+              <span class="stat__label">personas nos siguen en Instagram</span>
+            </div>
+            <div class="stat">
+              <span class="stat__num" data-count="2000" data-prefix="+">+2.000</span>
+              <span class="stat__label">años de historia de la servilleta</span>
+            </div>
+            <div class="stat">
+              <span class="stat__num" data-count="19">19</span>
+              <span class="stat__label">departamentos con envío</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Cómo comprar ============ -->
+    <section class="section" id="como-comprar" aria-labelledby="comprar-title">
+      <div class="container">
+        <header class="section-head section-head--center">
+          <p class="eyebrow" data-reveal>Cómo comprar</p>
+          <h2 class="section-title" id="comprar-title" data-split>Tu pedido en <em>cuatro pasos</em></h2>
+        </header>
+
+        <ol class="steps__list" data-steps>
+          <li class="step" data-reveal data-i="0">
+            <span class="step__num">01</span>
+            <div class="step__body">
+              <h3>Explorá</h3>
+              <p>Recorré las colecciones y abrí cada diseño para verlo en detalle.</p>
+            </div>
+          </li>
+          <li class="step" data-reveal data-i="1">
+            <span class="step__num">02</span>
+            <div class="step__body">
+              <h3>Armá tu pedido</h3>
+              <p>Sumá productos y cantidades a tu lista. También vendemos por unidad.</p>
+            </div>
+          </li>
+          <li class="step" data-reveal data-i="2">
+            <span class="step__num">03</span>
+            <div class="step__body">
+              <h3>Envialo</h3>
+              <p>Con un clic nos llega tu lista y te confirmamos precio y disponibilidad.</p>
+            </div>
+          </li>
+          <li class="step" data-reveal data-i="3">
+            <span class="step__num">04</span>
+            <div class="step__body">
+              <h3>Recibilo</h3>
+              <p>Coordinamos el pago y el envío a cualquier punto de Uruguay.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ Inspiración ============ -->
+    <section class="section section--cream" id="inspiracion" aria-labelledby="inspiracion-title">
+      <div class="container">
+        <header class="section-head section-head--split">
+          <div>
+            <p class="eyebrow" data-reveal>Inspiración</p>
+            <h2 class="section-title" id="inspiracion-title" data-split>Mesas que <em>nos inspiran</em></h2>
+          </div>
+          <p class="section-lead" data-reveal data-delay="200">
+            Ideas para combinar servilletas, accesorios y detalles. Encontrá más en nuestro Instagram.
+          </p>
+        </header>
+
+        <div class="gallery__grid">
+          <a class="gallery__item" href="https://www.instagram.com/decoflo_mesasymas/p/DgoIwfsoNON/" target="_blank" rel="noopener" data-reveal data-i="0">
+            <figure>
+              <img src="assets/img/galeria/mesa-navidad-decoflo.webp" width="480" height="640" loading="lazy" decoding="async"
+                alt="Mesa navideña larga con individuales dorados, velas y un ángel de papel">
+              <figcaption>Mesa de Navidad · Foto: @decoflo_mesasymas <svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg></figcaption>
+            </figure>
+          </a>
+          <a class="gallery__item" href="https://www.instagram.com/santamesa_servilletas.uy/" target="_blank" rel="noopener" data-reveal data-i="1">
+            <figure>
+              <img src="assets/img/productos/floral-jardin-ingles-ambiente.webp" width="640" height="640" loading="lazy" decoding="async"
+                alt="Servilleta floral Jardín Inglés en una cocina de campo con vigas de madera">
+              <figcaption>Jardín Inglés en la cocina de campo <svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg></figcaption>
+            </figure>
+          </a>
+          <a class="gallery__item" href="https://www.instagram.com/santamesa_servilletas.uy/" target="_blank" rel="noopener" data-reveal data-i="2">
+            <figure>
+              <img src="assets/img/galeria/vestirse-de-gala.webp" width="361" height="640" loading="lazy" decoding="async"
+                alt="Caja de regalo negra con moño, servilletero de cuero y cubiertos dorados: la servilleta de papel también puede vestirse de gala">
+              <figcaption>Vestirse de gala <svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg></figcaption>
+            </figure>
+          </a>
+          <a class="gallery__item" href="https://www.instagram.com/santamesa_servilletas.uy/" target="_blank" rel="noopener" data-reveal data-i="3">
+            <figure>
+              <img src="assets/img/galeria/organizando-comunion.webp" width="361" height="640" loading="lazy" decoding="async"
+                alt="Souvenirs de Comunión hechos a mano: vela con medalla y medallas con cruz, iglesia y pez">
+              <figcaption>Organizando la Primera Comunión <svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg></figcaption>
+            </figure>
+          </a>
+          <a class="gallery__item" href="https://www.instagram.com/santamesa_servilletas.uy/" target="_blank" rel="noopener" data-reveal data-i="4">
+            <figure>
+              <img src="assets/img/productos/floral-narcisos-ambiente.webp" width="640" height="640" loading="lazy" decoding="async"
+                alt="Servilleta de narcisos amarillos junto a una mesa de madera frente a la chimenea">
+              <figcaption>Narcisos para la primavera <svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg></figcaption>
+            </figure>
+          </a>
+          <a class="gallery__item" href="https://www.instagram.com/santamesa_servilletas.uy/" target="_blank" rel="noopener" data-reveal data-i="5">
+            <figure>
+              <img src="assets/img/galeria/catalogo-navidad-2026.webp" width="361" height="640" loading="lazy" decoding="async"
+                alt="Regalos envueltos con moños verdes: Merry Christmas, catálogo 2026">
+              <figcaption>Catálogo Navidad 2026 <svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg></figcaption>
+            </figure>
+          </a>
+        </div>
+
+        <div class="gallery__foot" data-reveal>
+          <a class="btn btn--ghost" href="https://www.instagram.com/santamesa_servilletas.uy/" target="_blank" rel="noopener" data-magnetic>
+            <svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg> @santamesa_servilletas.uy
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA final ============ -->
+    <section class="cta-final" aria-labelledby="cta-title">
+      <div class="container cta-final__inner">
+        <svg class="cta-final__mark" aria-hidden="true" data-reveal="scale"><use href="#logo-mark" /></svg>
+        <p class="eyebrow eyebrow--light" data-reveal>Estamos para ayudarte</p>
+        <h2 id="cta-title" data-split>¿Armamos tu <em>próxima mesa?</em></h2>
+        <p class="cta-final__lead" data-reveal>Contanos la ocasión, los colores y la cantidad de invitados: te ayudamos a elegir servilletas, accesorios y souvenirs.</p>
+        <div class="cta-final__actions" data-reveal>
+          <a href="#" class="btn btn--light" data-contacto="general" data-magnetic>
+            <svg class="icon" aria-hidden="true" data-canal-icon><use href="#i-whatsapp" /></svg>
+            <span>Escribinos por <span data-canal-nombre>WhatsApp</span></span>
+          </a>
+          <a href="#catalogo" class="btn btn--outline-light" data-magnetic>
+            Ver catálogo <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="site-footer" id="contacto">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a href="#inicio" class="brand" aria-label="Santa Mesa, volver al inicio">
+            <svg class="brand__mark" aria-hidden="true"><use href="#logo-mark" /></svg>
+            <span class="brand__word">Santa Mesa</span>
+          </a>
+          <p class="site-footer__tagline">Servilletas y accesorios con diseño para Reuniones &amp; Comunión.</p>
+        </div>
+
+        <div>
+          <h3>Colecciones</h3>
+          <ul class="site-footer__links" data-footer-collections>
+            <li><a href="#catalogo">Ver catálogo completo</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Ayuda</h3>
+          <ul class="site-footer__links">
+            <li><a href="#como-comprar">Cómo comprar</a></li>
+            <li><a href="#historia">Nuestra historia</a></li>
+            <li><a href="#inspiracion">Inspiración</a></li>
+            <li><button type="button" data-open-pedido>Mi pedido</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Contacto</h3>
+          <ul class="site-footer__links">
+            <li>
+              <a href="https://www.instagram.com/santamesa_servilletas.uy/" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg> @santamesa_servilletas.uy
+              </a>
+            </li>
+            <li data-solo-whatsapp>
+              <a href="#" data-contacto="general">
+                <svg class="icon" aria-hidden="true" data-canal-icon><use href="#i-whatsapp" /></svg> <span data-canal-nombre>WhatsApp</span>
+              </a>
+            </li>
+            <li>
+              <span class="site-footer__links-item"><svg class="icon" aria-hidden="true"><use href="#i-pin" /></svg> Envíos a todo Uruguay</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p>© <span data-year>2026</span> Santa Mesa · Uruguay</p>
+        <p>Paper Napkins · Catálogo online</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ Modal de producto ============ -->
+  <dialog class="product-modal" id="product-modal" aria-labelledby="pm-title">
+    <button class="dialog-close" type="button" data-close aria-label="Cerrar">
+      <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+    </button>
+    <div class="product-modal__grid" data-modal-content>
+      <!-- Se completa desde js/modules/product-modal.js -->
+    </div>
+  </dialog>
+
+  <!-- ============ Panel "Mi pedido" ============ -->
+  <dialog class="drawer" id="pedido-drawer" aria-labelledby="drawer-title">
+    <div class="drawer__head">
+      <h2 id="drawer-title">Mi pedido <small data-drawer-count></small></h2>
+      <button class="dialog-close" type="button" data-close aria-label="Cerrar mi pedido">
+        <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+      </button>
+    </div>
+    <div class="drawer__body">
+      <ul class="drawer__list" data-drawer-list></ul>
+      <div class="drawer__empty" data-drawer-empty>
+        <svg aria-hidden="true"><use href="#logo-mark" /></svg>
+        <h3>Tu pedido está vacío</h3>
+        <p>Sumá servilletas, accesorios o souvenirs y envianos la lista cuando quieras.</p>
+        <button type="button" class="btn btn--primary btn--sm" data-close data-goto="#catalogo">Explorar el catálogo</button>
+      </div>
+    </div>
+    <div class="drawer__foot" data-drawer-foot hidden>
+      <div class="field">
+        <label for="pedido-notas">Comentarios (opcional)</label>
+        <textarea id="pedido-notas" rows="2" placeholder="Ej.: fecha del evento, colores, cantidad de invitados…" data-pedido-notas></textarea>
+      </div>
+      <p class="drawer__summary"><span data-drawer-summary></span><span>Precio a confirmar</span></p>
+      <button type="button" class="btn btn--accent btn--block" data-enviar-pedido>
+        <svg class="icon" aria-hidden="true" data-canal-icon><use href="#i-whatsapp" /></svg>
+        <span>Enviar pedido por <span data-canal-nombre>WhatsApp</span></span>
+      </button>
+      <button type="button" class="drawer__clear" data-vaciar-pedido>Vaciar pedido</button>
+    </div>
+  </dialog>
+
+  <!-- ============ Flotantes ============ -->
+  <button class="pedido-fab is-hidden" type="button" data-open-pedido data-pedido-fab aria-label="Ver mi pedido">
+    <svg class="icon" aria-hidden="true"><use href="#i-bag" /></svg>
+    Ver mi pedido
+    <span class="pedido-fab__count" data-pedido-fab-count>0</span>
+  </button>
+
+  <button class="to-top" type="button" aria-label="Volver arriba" data-to-top>
+    <svg class="ring" viewBox="0 0 52 52" aria-hidden="true">
+      <circle class="ring__track" cx="26" cy="26" r="24.5" />
+      <circle class="ring__bar" cx="26" cy="26" r="24.5" pathLength="1" />
+    </svg>
+    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up" /></svg>
+  </button>
+
+  <div class="toast-region" popover="manual" aria-live="polite" aria-atomic="false" data-toasts></div>
+
+  <!-- ============ Plantilla de tarjeta ============ -->
+  <template id="tpl-product-card">
+    <article class="product-card">
+      <button class="product-card__media" type="button" data-open-product>
+        <span class="product-card__tags"></span>
+        <span class="product-card__quick"><svg class="icon" aria-hidden="true"><use href="#i-eye" /></svg>Vista rápida</span>
+      </button>
+      <div class="product-card__body">
+        <p class="product-card__cat"></p>
+        <h3 class="product-card__title"><a href="#" data-open-product></a></h3>
+        <p class="product-card__meta"></p>
+        <div class="product-card__foot">
+          <span class="price"></span>
+          <button class="add-btn" type="button" data-add>
+            <svg class="icon icon--plus" aria-hidden="true"><use href="#i-plus" /></svg>
+            <svg class="icon icon--check" aria-hidden="true"><use href="#i-check" /></svg>
+          </button>
+        </div>
+      </div>
+    </article>
+  </template>
+</body>
+</html>

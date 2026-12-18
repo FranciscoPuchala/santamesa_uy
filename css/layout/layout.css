@@ -1,0 +1,70 @@
+/* =========================================================
+   Layout general: contenedores, secciones y encabezados
+   ========================================================= */
+
+.container {
+  width: min(100% - (var(--gutter) * 2), var(--container));
+  margin-inline: auto;
+}
+
+.container--narrow {
+  width: min(100% - (var(--gutter) * 2), var(--container-narrow));
+}
+
+.section {
+  position: relative;
+  padding-block: var(--section-y);
+}
+
+.section--cream {
+  background: var(--color-surface-alt);
+}
+
+.section--blush {
+  background: var(--color-surface-blush);
+}
+
+.section-head {
+  display: grid;
+  gap: var(--sp-4);
+  margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+}
+
+.section-head--center {
+  justify-items: center;
+  text-align: center;
+}
+
+.section-head--center .section-title,
+.section-head--center .section-lead {
+  margin-inline: auto;
+}
+
+@media (min-width: 900px) {
+  .section-head--split {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: end;
+    gap: var(--sp-7);
+  }
+
+  .section-head--split .section-lead {
+    justify-self: end;
+  }
+}
+
+/* Barra de progreso de lectura */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: calc(var(--z-header) + 1);
+  pointer-events: none;
+}
+
+.scroll-progress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--c-gold-500), var(--c-caramel-500));
+  transform-origin: 0 50%;
+  transform: scaleX(var(--progress, 0));
+}

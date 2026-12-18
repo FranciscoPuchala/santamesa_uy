@@ -1,0 +1,147 @@
+/* =========================================================
+   SANTA MESA · Design tokens
+   Paleta extraída de la identidad de Instagram:
+   rosa empolvado del logo, verde eucalipto, caramelo de las
+   historias, dorado de los cubiertos y tinta carbón del trazo.
+   ========================================================= */
+
+:root {
+  /* ---------- Primitivos de color ---------- */
+  --c-paper: #fbf7f3;
+  --c-white: #ffffff;
+  --c-cream: #f6eee7;
+  --c-linen: #efe5da;
+
+  --c-blush-50: #fbf3ef;
+  --c-blush-100: #f4e5de;
+  --c-blush-200: #ead3c8;
+  --c-blush-300: #ddbcae;
+  --c-rose-500: #b07d6e;
+  --c-rose-700: #8a5a4d;
+
+  --c-caramel-300: #dcb08a;
+  --c-caramel-500: #b5713f;
+  --c-caramel-600: #995c30;
+  --c-caramel-700: #7c4824;
+
+  --c-sage-100: #e6ece4;
+  --c-sage-200: #d3ddd1;
+  --c-sage-400: #8fa595;
+  --c-sage-600: #4d6b5b;
+  --c-sage-800: #2f4a3e;
+  --c-sage-900: #22362d;
+
+  --c-gold-200: #efe2c4;
+  --c-gold-400: #d3b77f;
+  --c-gold-500: #c2a06a;
+  --c-gold-600: #a8854d;
+
+  --c-ink-900: #2a2321;
+  --c-ink-700: #4a403c;
+  --c-ink-500: #6e625d;
+  --c-ink-300: #a89c96;
+
+  /* ---------- Semánticos ---------- */
+  --color-bg: var(--c-paper);
+  --color-surface: var(--c-white);
+  --color-surface-alt: var(--c-cream);
+  --color-surface-blush: var(--c-blush-100);
+  --color-text: var(--c-ink-900);
+  --color-text-soft: var(--c-ink-700);
+  --color-text-muted: var(--c-ink-500);
+  --color-primary: var(--c-sage-800);
+  --color-primary-hover: var(--c-sage-900);
+  --color-on-primary: var(--c-paper);
+  --color-accent: var(--c-caramel-600);
+  --color-accent-hover: var(--c-caramel-700);
+  --color-on-accent: var(--c-white);
+  --color-gold: var(--c-gold-500);
+  --color-border: rgba(42, 35, 33, 0.12);
+  --color-border-strong: rgba(42, 35, 33, 0.22);
+  --color-focus: var(--c-caramel-500);
+  --color-danger: #a3392f;
+  --color-overlay: rgba(34, 28, 26, 0.48);
+
+  /* ---------- Tipografía ---------- */
+  --font-display: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+  --font-brand: "Marcellus", "Cormorant Garamond", Georgia, serif;
+  --font-body: "Jost", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --fs-2xs: 0.6875rem;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.3125rem;
+  --fs-xl: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --fs-2xl: clamp(2.1rem, 1.5rem + 2.4vw, 3.4rem);
+  --fs-3xl: clamp(2.7rem, 1.6rem + 4.4vw, 5.6rem);
+
+  --lh-tight: 1.04;
+  --lh-snug: 1.2;
+  --lh-body: 1.65;
+
+  --tracking-wide: 0.18em;
+  --tracking-brand: 0.32em;
+
+  /* ---------- Espaciado (ritmo de 4/8) ---------- */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --sp-9: 6rem;
+  --sp-10: 8rem;
+  --section-y: clamp(4.5rem, 3rem + 6vw, 9rem);
+
+  /* ---------- Radios ---------- */
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-xl: 32px;
+  --r-pill: 999px;
+  --r-arch: 999px 999px var(--r-md) var(--r-md);
+
+  /* ---------- Sombras (escala de elevación) ---------- */
+  --sh-1: 0 1px 2px rgba(42, 35, 33, 0.06), 0 2px 6px rgba(42, 35, 33, 0.04);
+  --sh-2: 0 12px 28px -14px rgba(42, 35, 33, 0.28), 0 2px 6px rgba(42, 35, 33, 0.05);
+  --sh-3: 0 28px 60px -24px rgba(42, 35, 33, 0.38), 0 6px 18px -8px rgba(42, 35, 33, 0.12);
+  --sh-paper: 0 1px 1px rgba(42, 35, 33, 0.06), 0 10px 22px -10px rgba(74, 52, 40, 0.35), 0 24px 40px -28px rgba(74, 52, 40, 0.45);
+
+  /* ---------- Movimiento ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 0.75, 0.25);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-1: 160ms;
+  --dur-2: 260ms;
+  --dur-3: 420ms;
+  --dur-4: 700ms;
+  --dur-reveal: 1000ms;
+
+  /* ---------- Capas ---------- */
+  --z-base: 1;
+  --z-float: 40;
+  --z-header: 100;
+  --z-menu: 300;
+  --z-fab: 350;
+  --z-dialog: 600;
+  --z-toast: 800;
+  --z-preloader: 1000;
+
+  /* ---------- Layout ---------- */
+  --container: 1240px;
+  --container-narrow: 860px;
+  --gutter: clamp(1.25rem, 0.8rem + 2.6vw, 3rem);
+  --header-h: 72px;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --header-h: 84px;
+  }
+}

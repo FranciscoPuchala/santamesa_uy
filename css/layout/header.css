@@ -1,0 +1,320 @@
+/* =========================================================
+   Header fijo + menú móvil
+   ========================================================= */
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: var(--z-header);
+  height: var(--header-h);
+  transition:
+    transform var(--dur-3) var(--ease-out),
+    background-color var(--dur-3) var(--ease-out),
+    box-shadow var(--dur-3) var(--ease-out);
+}
+
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(251, 247, 243, 0.82);
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  border-bottom: 1px solid var(--color-border);
+  opacity: 0;
+  transition: opacity var(--dur-3) var(--ease-out);
+}
+
+.site-header.is-scrolled::before {
+  opacity: 1;
+}
+
+.site-header.is-hidden {
+  transform: translateY(-100%);
+}
+
+/* Con el menú móvil abierto el header queda por encima para poder cerrarlo */
+.site-header.menu-open {
+  z-index: calc(var(--z-menu) + 1);
+  transform: none;
+}
+
+.site-header.menu-open::before {
+  opacity: 0;
+}
+
+.site-header__inner {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-5);
+}
+
+/* Marca */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  color: var(--color-text);
+  min-height: 44px;
+}
+
+.brand__mark {
+  width: 38px;
+  height: 38px;
+  color: var(--color-text);
+  transition: transform var(--dur-4) var(--ease-out);
+}
+
+.brand:hover .brand__mark {
+  transform: rotate(90deg);
+}
+
+.brand__word {
+  font-family: var(--font-brand);
+  font-size: 1.05rem;
+  letter-spacing: var(--tracking-brand);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Navegación principal (desktop) */
+.main-nav {
+  display: none;
+}
+
+.main-nav ul {
+  display: flex;
+  gap: clamp(1.25rem, 2.5vw, 2.5rem);
+}
+
+.main-nav a {
+  position: relative;
+  display: inline-block;
+  padding-block: var(--sp-2);
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--color-text-soft);
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 1px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--dur-3) var(--ease-out);
+}
+
+.main-nav a:hover,
+.main-nav a.is-active {
+  color: var(--color-text);
+}
+
+.main-nav a:hover::after,
+.main-nav a.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+.icon-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-pill);
+  color: var(--color-text);
+  transition:
+    background-color var(--dur-2) var(--ease-out),
+    transform var(--dur-1) var(--ease-out);
+}
+
+.icon-btn:hover {
+  background: rgba(42, 35, 33, 0.06);
+}
+
+.icon-btn:active {
+  transform: scale(0.94);
+}
+
+.icon-btn .icon {
+  width: 21px;
+  height: 21px;
+}
+
+.badge {
+  position: absolute;
+  top: 4px;
+  right: 2px;
+  min-width: 18px;
+  height: 18px;
+  padding-inline: 5px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-pill);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 0.65rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.badge.is-bump {
+  animation: badge-bump 520ms var(--ease-spring);
+}
+
+/* Botón hamburguesa */
+.menu-toggle .burger {
+  position: relative;
+  width: 22px;
+  height: 10px;
+}
+
+.menu-toggle .burger i {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  border-radius: 2px;
+  background: currentColor;
+  transition:
+    transform var(--dur-3) var(--ease-out),
+    top var(--dur-3) var(--ease-out);
+}
+
+.menu-toggle .burger i:first-child {
+  top: 0;
+}
+
+.menu-toggle .burger i:last-child {
+  top: calc(100% - 1.5px);
+  width: 70%;
+  left: 30%;
+  transition:
+    transform var(--dur-3) var(--ease-out),
+    top var(--dur-3) var(--ease-out),
+    width var(--dur-3) var(--ease-out),
+    left var(--dur-3) var(--ease-out);
+}
+
+.menu-toggle[aria-expanded="true"] .burger i:first-child {
+  top: calc(50% - 0.75px);
+  transform: rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .burger i:last-child {
+  top: calc(50% - 0.75px);
+  width: 100%;
+  left: 0;
+  transform: rotate(-45deg);
+}
+
+/* Menú móvil a pantalla completa */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-menu);
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--header-h) + var(--sp-6)) var(--gutter) calc(var(--sp-6) + env(safe-area-inset-bottom));
+  background: var(--c-blush-100);
+  clip-path: circle(0% at calc(100% - 44px) 36px);
+  visibility: hidden;
+  transition:
+    clip-path 700ms var(--ease-in-out),
+    visibility 0s linear 700ms;
+}
+
+.mobile-menu.is-open {
+  clip-path: circle(150% at calc(100% - 44px) 36px);
+  visibility: visible;
+  transition:
+    clip-path 800ms var(--ease-in-out),
+    visibility 0s;
+}
+
+.mobile-menu__list {
+  display: grid;
+  gap: var(--sp-2);
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.mobile-menu__list a {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-4);
+  padding-block: var(--sp-2);
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 9vw, 3.2rem);
+  line-height: 1.1;
+  color: var(--color-text);
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity var(--dur-3) var(--ease-out),
+    transform var(--dur-4) var(--ease-out);
+}
+
+.mobile-menu__list a small {
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+}
+
+.mobile-menu.is-open .mobile-menu__list a {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(200ms + var(--i, 0) * 70ms);
+}
+
+.mobile-menu__foot {
+  display: grid;
+  gap: var(--sp-4);
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--color-border);
+  opacity: 0;
+  transition: opacity var(--dur-3) var(--ease-out);
+}
+
+.mobile-menu.is-open .mobile-menu__foot {
+  opacity: 1;
+  transition-delay: 520ms;
+}
+
+.mobile-menu__foot p {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.mobile-menu__social {
+  display: flex;
+  gap: var(--sp-3);
+}
+
+@media (min-width: 960px) {
+  .main-nav {
+    display: block;
+  }
+
+  .menu-toggle,
+  .mobile-menu {
+    display: none;
+  }
+}

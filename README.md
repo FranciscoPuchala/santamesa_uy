@@ -1,0 +1,66 @@
+# Santa Mesa · Catálogo online
+
+Catálogo web de **Santa Mesa** (servilletas de papel con diseño, accesorios de mesa y souvenirs de Comunión hand made · Uruguay).
+Hecho con HTML, CSS y JavaScript puros: no necesita instalar nada ni compilar.
+
+## Cómo verlo
+
+- **Rápido:** doble clic en `index.html`.
+- **Recomendado mientras se edita:** abrir la carpeta en VS Code y usar la extensión *Live Server* (recarga sola al guardar).
+
+## Estructura
+
+```
+index.html                  Página (solo estructura, sin estilos ni scripts en línea)
+assets/
+  icons/                    favicon y ícono para iPhone
+  img/productos/            fotos de productos (WebP, ~640 px)
+  img/galeria/              fotos de la sección Inspiración / Historia
+  img/marca/                logo vectorial e imagen para compartir el link
+css/
+  base/                     tokens (paleta, tipografía, espaciados), reset, tipografía
+  layout/                   estructura general, header, CTA final y footer
+  components/               botones, hero, colecciones, catálogo, tarjetas, diálogos…
+  utilities/animations.css  animaciones y modo "reducir movimiento"
+js/
+  boot.js                   arranque mínimo (va en el <head>)
+  config.js                 ← datos de contacto (WhatsApp, Instagram)
+  data/catalogo.js          ← categorías y productos
+  services/                 acceso a los datos (acá se conectará la base de datos)
+  utils/                    funciones compartidas
+  modules/                  cada funcionalidad en su archivo
+  main.js                   inicia todo
+```
+
+## Cómo editar
+
+| Quiero… | Archivo |
+|---|---|
+| Poner el número de WhatsApp | `js/config.js` → `whatsapp: "59899123456"` |
+| Agregar, quitar o cambiar productos | `js/data/catalogo.js` |
+| Cambiar colores o tipografías | `css/base/tokens.css` |
+| Cambiar textos de las secciones | `index.html` |
+
+**Producto nuevo:** copiar un bloque `{ … }` dentro de `productos`, cambiar `id` (único, sin espacios ni tildes), `nombre`, `categoria` (una de las `id` de `categorias`), `descripcion` e `imagenes`.
+`presentacion: "servilleta"` la muestra como papel apoyado sobre la mesa; `"foto"` la muestra a sangre.
+`precio: null` muestra "Consultar precio"; con un número (ej. `350`) muestra `$ 350`.
+
+**Fotos:** cuadradas o verticales, ~800 px de lado, en formato WebP o JPG, dentro de `assets/img/productos/`.
+
+## Links para compartir
+
+- Colección: `…/#coleccion/navidad`, `#coleccion/comunion`, `#coleccion/souvenirs`, `#coleccion/florales`, `#coleccion/accesorios`
+- Producto: `…/#producto/<id>` (ej. `#producto/narcisos`)
+
+## Antes de publicar
+
+1. Cargar el WhatsApp en `js/config.js` (mientras esté vacío, los botones llevan al chat de Instagram y el pedido se copia para pegarlo).
+2. Confirmar precios, medidas y presentaciones de los productos (los actuales son de ejemplo y están marcados "a confirmar").
+3. Cuando el sitio tenga su dirección definitiva, cambiar en `index.html` la etiqueta `og:image` por la URL completa
+   (ej. `https://…/assets/img/marca/og-portada.jpg`) para que WhatsApp muestre la vista previa al compartir el link.
+
+## Próximos pasos
+
+- Panel de administración para cargar productos y fotos sin tocar código.
+- Base de datos y publicación gratuita (sin comprar dominio).
+- Propuestas de diseño alternativas: irán en `propuestas/<nombre>/` reutilizando las mismas fotos, datos y configuración, sin modificar este diseño.

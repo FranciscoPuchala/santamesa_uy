@@ -1,0 +1,119 @@
+/* =========================================================
+   Tipografía y elementos editoriales
+   ========================================================= */
+
+.display,
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+}
+
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: var(--lh-snug);
+}
+
+em,
+.italic {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.section-title {
+  font-size: var(--fs-2xl);
+  max-width: 18ch;
+}
+
+.section-title em {
+  color: var(--color-accent);
+}
+
+.section-lead {
+  max-width: 54ch;
+  font-size: var(--fs-md);
+  font-weight: 300;
+  color: var(--color-text-soft);
+}
+
+/* Etiqueta superior con rombo (eco del logo) */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: 1px solid currentColor;
+  transform: rotate(45deg);
+  flex: none;
+}
+
+.eyebrow--light {
+  color: var(--c-gold-400);
+}
+
+.wordmark {
+  font-family: var(--font-brand);
+  font-weight: 400;
+  letter-spacing: var(--tracking-brand);
+  text-transform: uppercase;
+}
+
+/* Separador ornamental */
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  color: var(--color-gold);
+}
+
+.ornament::before,
+.ornament::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, currentColor);
+}
+
+.ornament::after {
+  background: linear-gradient(90deg, currentColor, transparent);
+}
+
+.ornament span {
+  width: 8px;
+  height: 8px;
+  border: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cormorant usa números "antiguos" (o1, ı9): en cifras destacadas
+   se fuerzan números alineados para que se lean bien */
+.step__num,
+.stat__num,
+.hero__chip strong,
+.chip sup,
+.badge,
+.price,
+.qty output,
+.pedido-fab__count {
+  font-variant-numeric: lining-nums tabular-nums;
+}

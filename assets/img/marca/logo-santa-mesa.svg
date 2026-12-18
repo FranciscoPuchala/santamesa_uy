@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" role="img" aria-label="Santa Mesa">
+  <title>Santa Mesa</title>
+  <!-- Isotipo: tres rombos apilados con espiga (redibujado en vector a partir del logo de Instagram) -->
+  <g transform="translate(110 4)">
+    <g fill="none" stroke="#2a2321" stroke-width="1.3">
+      <path d="M50 6.4 88 44.4 50 82.4 12 44.4Z"/>
+      <path d="M50 12 88 50 50 88 12 50Z"/>
+      <path d="M50 17.6 88 55.6 50 93.6 12 55.6Z"/>
+      <path d="M50.5 72C50.2 60 50 45 50.6 30" stroke-linecap="round"/>
+    </g>
+    <g fill="#2a2321">
+      <path d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" transform="translate(50.35 64) rotate(-125)"/>
+      <path d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" transform="translate(50.3 60) rotate(-55)"/>
+      <path d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" transform="translate(50.2 55) rotate(-122) scale(1.05)"/>
+      <path d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" transform="translate(50.15 51) rotate(-58) scale(1.05)"/>
+      <path d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" transform="translate(50.1 46) rotate(-120)"/>
+      <path d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" transform="translate(50.15 42) rotate(-60) scale(.95)"/>
+      <path d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" transform="translate(50.3 37.5) rotate(-115) scale(.85)"/>
+      <path d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" transform="translate(50.45 34) rotate(-65) scale(.8)"/>
+      <path d="M0 0C3-2.6 7-2.6 10 0 7 2.6 3 2.6 0 0Z" transform="translate(50.6 30.5) rotate(-88) scale(.7)"/>
+    </g>
+  </g>
+  <g fill="#2a2321" font-family="Marcellus, 'Cormorant Garamond', Georgia, serif" font-size="40" letter-spacing="14" text-anchor="middle">
+    <text x="167" y="190">SANTA</text>
+    <text x="167" y="250">MESA</text>
+  </g>
+</svg>
